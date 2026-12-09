@@ -1,4 +1,4 @@
-# WeRent — Team 1 Documentation
+﻿# WeRent — Team 1 Documentation
 
 Welcome to the official documentation repository for **WeRent Team 1**.
 
@@ -12,7 +12,7 @@ WeRent is a clothing rental platform. This project focuses on implementing selec
 
 Team 1 is responsible for two features on the **Product Detail Page**:
 
-### Feature 1 — Number of Reviews
+### Feature 1 ΓÇö Number of Reviews
 
 Display the total number of reviews for a product so users can understand its popularity and reliability.
 
@@ -21,14 +21,14 @@ Key requirements:
 - Update the count automatically when new reviews are published, without requiring a manual page refresh.
 - Display `Be the first to review` when a product has no reviews.
 
-### Feature 2 — Overall Fitting
+### Feature 2 ΓÇö Overall Fitting
 
 Display aggregated fitting feedback to help users understand how clothing fits based on previous reviewers' experiences.
 
 The three fitting categories are:
-- `RUNS_SMALL` — Runs small
-- `TRUE_TO_SIZE` — True to size
-- `RUNS_LARGE` — Runs large
+- `RUNS_SMALL` ΓÇö Runs small
+- `TRUE_TO_SIZE` ΓÇö True to size
+- `RUNS_LARGE` ΓÇö Runs large
 
 Key requirements:
 - Display the overall fitting assessment.
@@ -67,14 +67,14 @@ Each application is maintained independently while coordinating through agreed A
 
 ```text
 We-Rent-Docs/
-├── README.md
-└── docs/
-    ├── 01-project-overview/
-    ├── 02-project-planning/
-    ├── 03-requirements/
-    ├── 04-technical-design/
-    ├── 05-decisions/
-    └── 06-team-workflow/
+Γö£ΓöÇΓöÇ README.md
+ΓööΓöÇΓöÇ docs/
+    Γö£ΓöÇΓöÇ 01-project-overview/
+    Γö£ΓöÇΓöÇ 02-project-planning/
+    Γö£ΓöÇΓöÇ 03-requirements/
+    Γö£ΓöÇΓöÇ 04-technical-design/
+    Γö£ΓöÇΓöÇ 05-decisions/
+    ΓööΓöÇΓöÇ 06-team-workflow/
 ```
 
 ### Documentation Directory
@@ -277,4 +277,4 @@ Documents describing proposals or pending decisions should be clearly identified
 
 ---
 
-**WeRent Team 1 — RevoU Full-Stack Software Engineering Project**
+**WeRent Team 1 ΓÇö RevoU Full-Stack Software Engineering Project**
