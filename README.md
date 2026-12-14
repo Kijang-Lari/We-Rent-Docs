@@ -70,6 +70,18 @@ Dokumen pendukung:
 - Alur kerja: [Alur Kerja Pengembangan](docs/06-team-workflow/Team1-Development-Workflow.md), [Panduan Dokumentasi](docs/06-team-workflow/panduan-dokumentasi.md)
 - Arsip: [Backend Technical Proposal](docs/archive/Backend-Technical-Proposal.md), [T1-05 Review and Fit Feedback Data Model](docs/archive/T1-05-Review-and-Fit-Feedback-Data-Model.md)
 
+### Frontend Implementation
+- [Frontend documentation index and setup](docs/07-frontend/README.md)
+- [Frontend application guide](docs/07-frontend/frontend-guide.md)
+- [Frontend testing guide](docs/07-frontend/frontend-testing.md)
+- [Frontend planning and submission draft](docs/07-frontend/project-deliverables.md)
+- [Review summary integration contract](docs/07-frontend/review-count-backend-contract.md)
+- [Polling verification for KAN-19](docs/07-frontend/review-summary-polling-verification.md)
+- [Frontend feature presentation](docs/07-frontend/WeRent-Frontend-Fitur-dan-Demo.pptx)
+- [Optional SSE testing guide](docs/07-frontend/WeRent-Panduan-Pengujian-SSE-Team-1.pdf)
+
+These implementation snapshots supplement the agreed Team 1 scope and polling direction. Draft task assignments and unverified submission fields must be reconciled with the existing team planning references.
+
 ## 4. Status Proyek Saat Ini
 
 Status dicek terhadap source code pada 14 Desember 2026. Arti setiap kolom:
