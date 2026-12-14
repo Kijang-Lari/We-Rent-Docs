@@ -1,3 +1,16 @@
+> **Snapshot referensi, bukan sumber kebenaran mandiri**
+>
+> | Item | Keterangan |
+> |---|---|
+> | Repository sumber | [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) |
+> | File sumber | [`docs/review-count-backend-contract.md`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/review-count-backend-contract.md) |
+> | Branch dan commit sumber | Branch `main`. Isi file ini identik dengan file sumber pada commit `843b0e2` di clone lokal (dicek 15 Desember 2026). Commit tempat file sumber terakhir diubah: tidak diperiksa. |
+> | Ditambahkan ke repository dokumentasi | Commit `f1a2995` (branch `docs/frontend-guides`), 15 Desember 2026 |
+>
+> Jika isi dokumen ini berbeda dari file sumber, file di repository Frontend yang berlaku. Perbandingan kontrak dengan implementasi Backend aktual ada di [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md). Isi di bawah tidak diubah.
+
+---
+
 # Integrasi BE: Number of Review
 
 FE untuk user story Number of Review membaca agregat database melalui REST dan menerima notifikasi perubahan melalui Server-Sent Events (SSE). Endpoint SSE berikut adalah kontrak integrasi yang diusulkan; BE perlu menyediakannya.

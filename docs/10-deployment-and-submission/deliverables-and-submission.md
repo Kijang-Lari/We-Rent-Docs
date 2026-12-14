@@ -1,8 +1,8 @@
 # Perencanaan, deliverables, dan pengumpulan WeRent FE
 
-> **Catatan pemindahan (14 Desember 2026):** Dokumen ini dipindahkan dari root repository dokumentasi ke `docs/10-deployment-dan-submission/`. Isinya disusun dari sudut pandang Frontend; status deployment kedua aplikasi dicatat di [Deployment dan Verifikasi Produksi](deployment-dan-verifikasi-produksi.md).
+> **Catatan pemindahan:** Pada 14 Desember 2026 dokumen ini dipindahkan dari root repository dokumentasi ke `docs/10-deployment-dan-submission/`. Pada 15 Desember 2026 file diganti nama dari `deliverables-dan-submission.md` menjadi `deliverables-and-submission.md`, dan folder diganti nama menjadi `docs/10-deployment-and-submission/`, sesuai konvensi nama file. Isinya disusun dari sudut pandang Frontend; status deployment kedua aplikasi dicatat di [Deployment dan Verifikasi Produksi](deployment-and-production-verification.md).
 
-Dokumen pendamping [panduan aplikasi Frontend](../07-frontend/panduan-frontend.md), berdasarkan ketentuan tugas yang diberikan. Teks **PERLU DIISI** berarti informasi/bukti belum tersedia atau belum terverifikasi; bukan pekerjaan yang sudah selesai. Task card di bawah adalah draf untuk dipindahkan ke board tim, bukan bukti tiket telah dibuat.
+Dokumen pendamping [panduan aplikasi Frontend](../07-frontend/frontend-guide.md), berdasarkan ketentuan tugas yang diberikan. Teks **PERLU DIISI** berarti informasi/bukti belum tersedia atau belum terverifikasi; bukan pekerjaan yang sudah selesai. Task card di bawah adalah draf untuk dipindahkan ke board tim, bukan bukti tiket telah dibuat.
 
 ## 1. Pemetaan ketentuan tugas
 
@@ -35,7 +35,7 @@ Template notulen:
 - Keputusan kontrak produk, summary, polling/SSE: **PERLU DIISI**.
 - Tautan notulen/bukti meeting: **PERLU DIISI**.
 
-Persetujuan teknologi: Next.js, React, TypeScript, Tailwind CSS, TanStack Query, dan Vitest sebagaimana [panduan teknologi](../07-frontend/panduan-frontend.md). Nama SDC, tanggal, keputusan, dan tautan bukti: **PERLU DIISI**. Penggunaan teknologi dalam kode tidak menggantikan persetujuan SDC.
+Persetujuan teknologi: Next.js, React, TypeScript, Tailwind CSS, TanStack Query, dan Vitest sebagaimana [panduan teknologi](../07-frontend/frontend-guide.md). Nama SDC, tanggal, keputusan, dan tautan bukti: **PERLU DIISI**. Penggunaan teknologi dalam kode tidak menggantikan persetujuan SDC.
 
 ## 3. User stories dan acceptance criteria
 
@@ -130,22 +130,27 @@ Sebelum demo, siapkan produk/data testing, FE/BE aktif, dan tentukan mode yang d
 
 Ada file presentasi [`docs/presentations/WeRent-Frontend-Anton.pptx`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/presentations/WeRent-Frontend-Anton.pptx) di repository Frontend; isinya belum ditinjau dalam pekerjaan dokumentasi ini. Periksa kesesuaian fitur, anggota, bukti, serta URL sebelum dipakai sebagai deck final.
 
+Repository dokumentasi juga menyimpan [presentasi fitur dan demo Frontend](../07-frontend/WeRent-Frontend-Fitur-dan-Demo.pptx) (12 slide). Slide 10 menyebut 61 tes FE lulus; angka ini **NOT VERIFIED** terhadap branch `main`. Status deck final tim: **PERLU DIISI**.
+
 ## 7. Checklist final submission
 
 | Item                                  | Nilai / bukti                                   | Status                                          |
 | ------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
 | Repository FE                         | https://github.com/Kijang-Lari/We-Rent-Frontend | URL dari git remote; akses reviewer perlu dicek |
 | Repository BE                         | https://github.com/Kijang-Lari/We-Rent-Backend  | URL dari git remote; akses reviewer perlu dicek |
-| Deployment FE                         | Didokumentasikan: https://we-rent-frontend-pi.vercel.app | URL final untuk submission PERLU DIISI; integrasi produksi ke BE NOT VERIFIED |
-| Deployment BE                         | Didokumentasikan: https://we-rent-backend.onrender.com | Endpoint dilaporkan sudah dicek tim; bukti (tanggal, penguji, commit) PERLU DIISI |
+| Deployment FE                         | https://we-rent-frontend-pi.vercel.app          | Deployed. Sumber data produksi PERLU KONFIRMASI; integrasi produksi ke BE NOT VERIFIED; URL final untuk submission PERLU DIISI |
+| Deployment BE                         | https://we-rent-backend.onrender.com            | Deployed. Endpoint dilaporkan sudah dicek tim; bukti (tanggal, penguji, commit) PERLU DIISI |
 | Commit/tag FE dan BE yang dikumpulkan | PERLU DIISI                                     | Untuk reproduksi                                |
 | Board Jira/Trello dan task lengkap    | PERLU DIISI                                     | PIC, AC/DoD, prasyarat, poin wajib ada          |
 | Notulen dan pembagian tugas           | PERLU DIISI                                     | Sertakan bukti aktual                           |
 | Persetujuan teknologi SDC             | PERLU DIISI                                     | Nama, tanggal, dan bukti                        |
 | Pemetaan requirement PRD              | PERLU DIISI                                     | Validasi scope terhadap PRD asli                |
-| Hasil pengujian FE                    | [Panduan dan hasil](../09-testing/pengujian-frontend.md) | Tes lokal tidak menggantikan E2E; hasil 61 tes NOT VERIFIED terhadap `main` |
+| Hasil pengujian FE                    | [Panduan dan hasil](../09-testing/frontend-testing.md) | Tes lokal tidak menggantikan E2E; hasil 61 tes NOT VERIFIED terhadap `main` |
 | Uji FE + BE dan viewport mobile       | PERLU DIISI                                     | Rekaman/screenshot dan hasil aktual             |
-| Deck final / rekaman demo             | PERLU DIISI                                     | Pastikan sesuai aplikasi yang dikumpulkan       |
+| Verifikasi polling KAN-19             | [Prosedur dan template](../09-testing/kan-19-polling-verification.md) | PENDING                                         |
+| Hasil pengujian BE                    | [Pengujian Backend](../09-testing/backend-testing.md) | NOT VERIFIED                                    |
+| Data model Backend (ERD)              | [Backend Data Model](../04-technical-design/data-model-backend.md) | Tersedia; status migrasi database produksi NOT VERIFIED |
+| Deck final / rekaman demo             | PERLU DIISI (draf FE: [presentasi Frontend](../07-frontend/WeRent-Frontend-Fitur-dan-Demo.pptx)) | Pastikan sesuai aplikasi yang dikumpulkan       |
 | Dokumentasi di revision submission    | README dan docs                                 | Commit/permalink final PERLU DIISI              |
 
 Dokumentasi dapat dikumpulkan sebagai Markdown di repository. Jika reviewer meminta satu dokumen, ekspor panduan dan lampiran relevan ke PDF setelah placeholder penting dilengkapi. Pastikan tautan tetap dapat diklik dan tabel tidak terpotong.

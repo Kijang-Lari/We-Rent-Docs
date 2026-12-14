@@ -4,7 +4,7 @@
 >
 > - Contoh endpoint `GET /products/:productId/rating` dan pagination review di dalamnya adalah scope Team 2, bukan scope Team 1.
 > - Keputusan dan kontrak yang disepakati kemudian tercatat di [Team 1 Merged Implementation Specification](../04-technical-design/Team1-Merged-Implementation-Specification.md) dan [Keputusan Teknis Team 1](../05-decisions/Team1-Technical-Decisions.md).
-> - Implementasi aktual dan perbedaannya dari rencana dijelaskan di [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md).
+> - Implementasi aktual dan perbedaannya dari rencana dijelaskan di [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md).
 >
 > Lokasi asal: `docs/04-technical-design/Backend-Technical-Proposal.md`.
 

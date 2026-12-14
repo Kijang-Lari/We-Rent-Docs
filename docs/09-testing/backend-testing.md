@@ -2,6 +2,8 @@
 
 Terakhir diperbarui: 14 Desember 2026
 
+> Nama file sebelumnya: `pengujian-backend.md` (diganti nama pada 15 Desember 2026 sesuai konvensi nama file).
+
 Dokumen ini mencatat tes otomatis yang **tersedia** di repository [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend) dan status **hasil** pengujiannya. Keberadaan file tes bukan bukti bahwa tes lulus.
 
 ## 1. Cara menjalankan
@@ -38,9 +40,9 @@ Catatan: tes SSE memanggil `publish()` secara langsung. Kode aplikasi belum mema
 |---|---|---|
 | `npm test` | **NOT VERIFIED** | Tidak dijalankan saat penyusunan dokumen ini. Hasil, tanggal, dan commit: PERLU DIISI |
 | `npm run test:e2e` | **NOT VERIFIED** | PERLU DIISI |
-| Pengecekan endpoint produksi | Dilaporkan sudah dilakukan tim; lihat [Deployment dan Verifikasi Produksi](../10-deployment-dan-submission/deployment-dan-verifikasi-produksi.md) | Tanggal, penguji, dan commit: PERLU DIISI |
-| Pengujian integrasi FE + BE | **NOT VERIFIED** | Lihat [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md) §6 |
+| Pengecekan endpoint produksi | Dilaporkan sudah dilakukan tim; lihat [Deployment dan Verifikasi Produksi](../10-deployment-and-submission/deployment-and-production-verification.md) | Tanggal, penguji, dan commit: PERLU DIISI |
+| Pengujian integrasi FE + BE | **NOT VERIFIED** | Lihat [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md) §6 |
 
 ## 4. Template bukti
 
-Gunakan template bukti pengujian di [Pengujian Frontend](pengujian-frontend.md) §4 agar format bukti FE dan BE seragam. Jangan sertakan connection string, host database, atau data pribadi. `prisma migrate status` mencetak host database, jadi hapus baris tersebut sebelum membagikan output.
+Gunakan template bukti pengujian di [Pengujian Frontend](frontend-testing.md) §4 agar format bukti FE dan BE seragam. Jangan sertakan connection string, host database, atau data pribadi. `prisma migrate status` mencetak host database, jadi hapus baris tersebut sebelum membagikan output.

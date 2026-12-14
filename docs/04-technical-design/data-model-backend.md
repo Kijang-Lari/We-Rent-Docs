@@ -135,7 +135,7 @@ Endpoint `GET /products/:productId/review-summary` memakai data di atas sebagai 
 
 Yang **disimpan** di database hanya baris `Product` dan `Review` (dengan `fitFeedback` per review). Nilai berikut **tidak disimpan** dan dihitung ulang pada setiap request: `reviewCount`, `totalResponses`, count dan persentase per kategori, serta `overallFit` (termasuk `MIXED` dan `null`). Index `Review_productId_idx` mendukung kedua query yang memfilter berdasarkan `productId`.
 
-Bentuk respons API dan perbedaannya dari kontrak yang disepakati dijelaskan di [Integrasi Frontend dan Backend](integrasi-frontend-backend.md).
+Bentuk respons API dan perbedaannya dari kontrak yang disepakati dijelaskan di [Integrasi Frontend dan Backend](frontend-backend-integration.md).
 
 ## 7. Migrasi
 

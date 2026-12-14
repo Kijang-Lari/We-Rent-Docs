@@ -1,3 +1,12 @@
+> **Status dokumen (ditambahkan 15 Desember 2026)**
+>
+> - Dipindahkan dari `docs/07-frontend/review-summary-polling-verification.md`. Isi di bawah tidak diubah.
+> - **Ketersediaan file tes:** `src/features/reviews/hooks/use-review-summary.polling.test.tsx` yang dirujuk di bawah **tidak ada** di branch `main` repository Frontend pada clone lokal (commit `843b0e2`, dicek 15 Desember 2026). Tes polling yang ada di `main` adalah kasus "polls even if EventSource is unavailable" di `use-review-summary.test.tsx`. Status merge file tes polling khusus: **PERLU KONFIRMASI**.
+> - **Status verifikasi:** hasil otomatis untuk tiket ini **NOT VERIFIED**. Verifikasi manual FE + BE (tabel langkah 1–8) **PENDING**: belum ada hasil tercatat pada bagian "Catatan hasil untuk Jira".
+> - Konteks pengujian lain: [Pengujian Frontend](frontend-testing.md) dan [Pengujian Backend](backend-testing.md).
+
+---
+
 # Verifikasi polling review summary — KAN-19
 
 Cakupan tiket: pembaruan count dan fitting melalui polling, tanpa form review dan tanpa reload. SSE bukan prasyarat pengujian tiket ini. Implementasi awal sudah berada di main; PR ini menambahkan bukti tes otomatis dan prosedur verifikasi, bukan mengajukan ulang implementasi awal.

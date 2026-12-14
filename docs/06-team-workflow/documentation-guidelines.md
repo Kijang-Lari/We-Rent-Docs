@@ -1,6 +1,8 @@
 # Panduan Dokumentasi
 
-Terakhir diperbarui: 14 Desember 2026
+Terakhir diperbarui: 15 Desember 2026
+
+> Nama file sebelumnya: `panduan-dokumentasi.md` (diganti nama pada 15 Desember 2026 sesuai konvensi nama file).
 
 Aturan sederhana agar repository dokumentasi tetap rapi, akurat, dan dapat ditelusuri.
 
@@ -24,9 +26,10 @@ Bedakan jenis informasi berikut dan jangan mencampurnya dalam satu klaim:
 2. **Spesifikasi teknis yang disepakati**: Merged Implementation Specification (`docs/04-technical-design/`).
 3. **Keputusan arsitektur dan teknologi**: `docs/05-decisions/`.
 4. **Implementasi aktual**: `docs/07-frontend/`, `docs/08-backend/`.
-5. **Kontrak integrasi**: `docs/04-technical-design/integrasi-frontend-backend.md`.
+5. **Kontrak integrasi**: `docs/04-technical-design/frontend-backend-integration.md`.
 6. **Bukti pengujian**: `docs/09-testing/`.
-7. **Status deployment produksi**: `docs/10-deployment-dan-submission/`.
+7. **Status deployment produksi**: `docs/10-deployment-and-submission/deployment-and-production-verification.md`.
+8. **Bukti submission final**: `docs/10-deployment-and-submission/deliverables-and-submission.md`.
 
 Dokumen lama yang sudah digantikan dipindahkan ke `docs/archive/` dengan catatan historis. Isinya tidak diubah dan tidak dihapus.
 
@@ -52,8 +55,27 @@ Aturan:
 
 ## 4. Penulisan
 
-- Gunakan Bahasa Indonesia sebagai bahasa utama. Istilah teknis, nama framework, nama API, perintah, kode, nama file, dan environment variable tetap dalam bahasa Inggris.
-- Nama file deskriptif dengan huruf kecil dan tanda hubung, misalnya `pengujian-backend.md`. Nama file lama tidak perlu diganti hanya untuk mengikuti aturan ini.
+### 4.1 Konvensi bahasa
+
+| Aspek | Aturan |
+|---|---|
+| Nama file dan folder | Bahasa Inggris, huruf kecil, kebab-case. Contoh: `frontend-guide.md`, `backend-testing.md`, `deployment-and-production-verification.md`. Hindari kata bahasa Indonesia pada nama file atau folder yang baru dibuat atau diganti namanya. |
+| Isi dokumen | Bahasa Indonesia sebagai bahasa utama untuk penjelasan, instruksi, keputusan, dan status proyek. |
+| Istilah teknis | Pertahankan istilah teknis bahasa Inggris yang lazim, misalnya API, endpoint, database, migration, deployment, polling, SSE, frontend, backend, repository, branch, commit, pull request. Jangan membuat padanan bahasa Indonesia yang janggal. |
+| Identifier | Kode, route API, environment variable, nama class, nama function, perintah, dan identifier lain tidak diubah atau diterjemahkan. |
+| Satu bahasa per dokumen | Setiap dokumen ditulis terutama dalam satu bahasa. Jangan menyimpan versi bahasa Indonesia dan bahasa Inggris dari informasi yang sama. |
+| Konten bahasa Inggris yang ada | Boleh tetap dalam bahasa Inggris jika berupa referensi teknis atau snapshot historis. Jangan menerjemahkannya secara otomatis. |
+
+Nama yang belum mengikuti konvensi (misalnya file `Team1-*.md`, dan file presentasi atau PDF dengan judul bahasa Indonesia) tidak diganti secara massal. Folder `10-deployment-dan-submission/` sudah diganti nama menjadi `10-deployment-and-submission/` pada 15 Desember 2026. Ganti namanya hanya dalam perubahan yang memang mencakup file tersebut, dan perbarui semua tautan yang merujuknya.
+
+### 4.2 Snapshot dan sumber kebenaran
+
+- Untuk setiap topik, harus jelas dokumen mana yang kanonis (sumber kebenaran). Daftar dokumen kanonis ada di [README](../../README.md) bagian 3.
+- Salinan dokumen dari repository aplikasi (snapshot) wajib diberi header yang menyebut repository sumber, path file sumber, branch atau commit sumber jika dapat diverifikasi, dan tanggal snapshot. Header juga menyatakan bahwa file sumber yang berlaku jika terjadi perbedaan.
+- Jangan mengarang commit ID atau tanggal. Tulis "tidak diperiksa" atau **PERLU DIISI** jika informasi tersebut tidak dapat diverifikasi.
+- Jika dokumen diganti nama atau dipindahkan, tambahkan catatan singkat tentang path lamanya dan hapus salinan lama agar tidak ada duplikat.
+
+### 4.3 Format
 - Mulai dokumen dengan satu judul `#`, lalu gunakan `##` dan `###` secara berurutan.
 - Tambahkan baris `Terakhir diperbarui: <tanggal>` pada dokumen yang berisi status.
 - Tautkan dokumen terkait. Jangan menyalin isi yang sama ke beberapa tempat.
