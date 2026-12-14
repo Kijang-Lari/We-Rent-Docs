@@ -64,6 +64,7 @@ Dokumen disusun menurut hierarki berikut. Jangan mencampur jenis informasi yang 
 
 Dokumen pendukung:
 
+- Desain teknis: [Backend Data Model (ERD)](docs/04-technical-design/data-model-backend.md): struktur database aktual, relasi Product dan Review, enum, constraints, dan referensi migrasi Prisma.
 - Perencanaan: [Gantt Schedule](docs/02-project-planning/Team1-Gantt-Schedule.xlsx), [Project Presentation](docs/02-project-planning/Team1-Project-Presentation.pdf)
 - Deliverables dan submission: [Deliverables dan Submission](docs/10-deployment-dan-submission/deliverables-dan-submission.md)
 - Alur kerja: [Alur Kerja Pengembangan](docs/06-team-workflow/Team1-Development-Workflow.md), [Panduan Dokumentasi](docs/06-team-workflow/panduan-dokumentasi.md)
