@@ -3,6 +3,9 @@
 Terakhir diperbarui: 15 Desember 2026
 
 > Nama file sebelumnya: `panduan-dokumentasi.md` (diganti nama pada 15 Desember 2026 sesuai konvensi nama file).
+Terakhir diperbarui: 15 Desember 2026
+
+> Nama file sebelumnya: `panduan-dokumentasi.md` (diganti nama pada 15 Desember 2026 sesuai konvensi nama file).
 
 Aturan sederhana agar repository dokumentasi tetap rapi, akurat, dan dapat ditelusuri.
 
@@ -27,7 +30,10 @@ Bedakan jenis informasi berikut dan jangan mencampurnya dalam satu klaim:
 3. **Keputusan arsitektur dan teknologi**: `docs/05-decisions/`.
 4. **Implementasi aktual**: `docs/07-frontend/`, `docs/08-backend/`.
 5. **Kontrak integrasi**: `docs/04-technical-design/frontend-backend-integration.md`.
+5. **Kontrak integrasi**: `docs/04-technical-design/frontend-backend-integration.md`.
 6. **Bukti pengujian**: `docs/09-testing/`.
+7. **Status deployment produksi**: `docs/10-deployment-and-submission/deployment-and-production-verification.md`.
+8. **Bukti submission final**: `docs/10-deployment-and-submission/deliverables-and-submission.md`.
 7. **Status deployment produksi**: `docs/10-deployment-and-submission/deployment-and-production-verification.md`.
 8. **Bukti submission final**: `docs/10-deployment-and-submission/deliverables-and-submission.md`.
 
@@ -72,7 +78,6 @@ Nama yang belum mengikuti konvensi (misalnya file `Team1-*.md`, dan file present
 
 - Untuk setiap topik, harus jelas dokumen mana yang kanonis (sumber kebenaran). Daftar dokumen kanonis ada di [README](../../README.md) bagian 3.
 - Salinan dokumen dari repository aplikasi (snapshot) wajib diberi header yang menyebut repository sumber, path file sumber, branch atau commit sumber jika dapat diverifikasi, dan tanggal snapshot. Header juga menyatakan bahwa file sumber yang berlaku jika terjadi perbedaan.
-- Jangan mengarang commit ID atau tanggal. Tulis "tidak diperiksa" atau **PERLU DIISI** jika informasi tersebut tidak dapat diverifikasi.
 - Jika dokumen diganti nama atau dipindahkan, tambahkan catatan singkat tentang path lamanya dan hapus salinan lama agar tidak ada duplikat.
 
 ### 4.3 Format
