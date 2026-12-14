@@ -18,6 +18,12 @@ Provider database: PostgreSQL (`datasource db` di `schema.prisma` dan `migration
 
 ## 2. Diagram ERD
 
+![ERD Backend WeRent: tabel Product dan Review, relasi satu Product ke nol atau banyak Review, dan enum FitFeedback](assets/backend-data-model-erd.svg)
+
+Gambar di atas dibuat dari sumber Mermaid di bawah dan dicocokkan dengan `prisma/schema.prisma`. Versi PNG untuk presentasi: [`assets/backend-data-model-erd.png`](assets/backend-data-model-erd.png). Jika skema berubah, perbarui sumber Mermaid terlebih dahulu, lalu perbarui gambar.
+
+Sumber Mermaid:
+
 ```mermaid
 erDiagram
     Product ||--o{ Review : "memiliki"
