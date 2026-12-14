@@ -1,3 +1,15 @@
+> **Dokumen historis (diarsipkan pada 14 Desember 2026)**
+>
+> Dokumen ini adalah draf awal proposal Backend untuk Sprint 0 dan disimpan tanpa perubahan isi sebagai catatan riwayat. Isinya **tidak lagi menjadi acuan kerja**.
+>
+> - Contoh endpoint `GET /products/:productId/rating` dan pagination review di dalamnya adalah scope Team 2, bukan scope Team 1.
+> - Keputusan dan kontrak yang disepakati kemudian tercatat di [Team 1 Merged Implementation Specification](../04-technical-design/Team1-Merged-Implementation-Specification.md) dan [Keputusan Teknis Team 1](../05-decisions/Team1-Technical-Decisions.md).
+> - Implementasi aktual dan perbedaannya dari rencana dijelaskan di [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md).
+>
+> Lokasi asal: `docs/04-technical-design/Backend-Technical-Proposal.md`.
+
+---
+
 # Pemilihan monorepo atau polyrepo
 
 ## alasan memilih polyrepo

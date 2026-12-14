@@ -1,279 +1,141 @@
-﻿# WeRent — Team 1 Documentation
+# WeRent — Dokumentasi Team 1
 
-Welcome to the official documentation repository for **WeRent Team 1**.
+Repository ini adalah **pusat dokumentasi** proyek WeRent Team 1 dalam program RevoU Full-Stack Software Engineering. Gunakan README ini sebagai titik masuk untuk anggota tim baru, reviewer, dan evaluator.
 
-This repository contains the project requirements, planning references, technical documentation, architecture proposals, and implementation decisions used by Team 1 during the RevoU Full-Stack Software Engineering project.
-
----
-
-## 1. Project Overview
-
-WeRent is a clothing rental platform. This project focuses on implementing selected user stories from the WeRent Product Requirements Document (PRD).
-
-Team 1 is responsible for two features on the **Product Detail Page**:
-
-### Feature 1 — Number of Reviews
-
-Display the total number of reviews for a product so users can understand its popularity and reliability.
-
-Key requirements:
-- Display the total review count in the review section.
-- Update the count automatically when new reviews are published, without requiring a manual page refresh.
-- Display `Be the first to review` when a product has no reviews.
-
-### Feature 2 — Overall Fitting
-
-Display aggregated fitting feedback to help users understand how clothing fits based on previous reviewers' experiences.
-
-The three fitting categories are:
-- `RUNS_SMALL` — Runs small
-- `TRUE_TO_SIZE` — True to size
-- `RUNS_LARGE` — Runs large
-
-Key requirements:
-- Display the overall fitting assessment.
-- Visualize the distribution of the three fitting categories.
-- Display a customer support CTA when no fitting feedback is available.
-- Display `Mixed fit reviews` when the highest fitting categories are tied.
-
-### Scope Boundaries
-
-The following features belong to Team 2 or are outside Team 1's primary implementation scope:
-- Overall product star rating.
-- Full review section and pagination.
-- Review filtering and sorting.
-- Helpful review functionality.
-- Review photo and video features.
-
-Refer to the project requirements and implementation brief for the complete user stories and acceptance criteria.
+Terakhir diperbarui: 14 Desember 2026
 
 ---
 
-## 2. Project Repositories
+## 1. Tentang WeRent
 
-The project uses a **polyrepo approach**, separating documentation, frontend, and backend repositories.
+WeRent adalah platform penyewaan pakaian. Proyek ini mengimplementasikan user story terpilih dari [PRD WeRent](docs/01-project-overview/WeRent-PRD.pdf) sebagai aplikasi web mobile-first.
 
-| Repository | Responsibility |
+Team 1 mengerjakan dua fitur pada **Product Detail Page**:
+
+| Fitur | Requirement utama (dari [implementation brief](docs/01-project-overview/PRD-Implementation.docx)) |
 |---|---|
-| [We-Rent-Docs](https://github.com/Kijang-Lari/We-Rent-Docs) | Project documentation and technical references |
-| [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) | Frontend application |
-| [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend) | Backend application and API |
+| **Number of Reviews** | Menampilkan total review di review section; diperbarui secara real-time saat review baru ditambahkan; menampilkan "Be the first to review" jika belum ada review. |
+| **Overall Fitting** | Menampilkan penilaian fit (Runs small, True to size, Runs large) berdasarkan feedback reviewer; menampilkan visual distribusi fit; menampilkan CTA ke customer support jika belum ada data fit. |
 
-Each application is maintained independently while coordinating through agreed API contracts and integration requirements.
+Di luar scope Team 1: overall star rating, review section lengkap dan pagination, filter dan sorting review, tombol helpful, serta media review (scope Team 2).
 
----
+## 2. Repository Proyek
 
-## 3. Documentation Structure
+Proyek memakai pendekatan **polyrepo**.
+
+| Repository | Tanggung jawab | Sumber kebenaran untuk |
+|---|---|---|
+| [We-Rent-Docs](https://github.com/Kijang-Lari/We-Rent-Docs) | Dokumentasi pusat (repository ini) | Requirement, rencana, keputusan, status, bukti |
+| [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) | Aplikasi Frontend (Next.js) | Implementasi Frontend |
+| [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend) | Aplikasi Backend dan API (NestJS) | Implementasi Backend, API, dan skema database |
+
+Repository ini tidak menyimpan source code aplikasi. Detail implementasi diringkas di sini dan ditautkan ke repository aplikasi.
+
+## 3. Navigasi Dokumentasi
 
 ```text
 We-Rent-Docs/
 ├── README.md
 └── docs/
-    ├── 01-project-overview/
-    ├── 02-project-planning/
-    ├── 03-requirements/
-    ├── 04-technical-design/
-    ├── 05-decisions/
-    └── 06-team-workflow/
+    ├── 01-project-overview/          PRD dan implementation brief
+    ├── 02-project-planning/          Gantt schedule dan presentasi
+    ├── 03-requirements/              Analisis PRD dan acceptance criteria
+    ├── 04-technical-design/          Spesifikasi teknis yang disepakati dan integrasi FE–BE
+    ├── 05-decisions/                 Keputusan teknis
+    ├── 06-team-workflow/             Alur kerja Git dan panduan dokumentasi
+    ├── 07-frontend/                  Panduan aplikasi Frontend
+    ├── 08-backend/                   Ringkasan Backend
+    ├── 09-testing/                   Pengujian Frontend dan Backend
+    ├── 10-deployment-dan-submission/ Deployment, verifikasi produksi, dan checklist submission
+    └── archive/                      Dokumen historis yang sudah digantikan
 ```
 
-### Documentation Directory
+Dokumen disusun menurut hierarki berikut. Jangan mencampur jenis informasi yang berbeda:
 
-| Directory | Contents |
+| # | Jenis informasi | Dokumen |
+|---|---|---|
+| 1 | Requirement asli | [WeRent PRD](docs/01-project-overview/WeRent-PRD.pdf), [PRD Implementation](docs/01-project-overview/PRD-Implementation.docx), [Analisis PRD dan Acceptance Criteria Frontend](docs/03-requirements/Frontend-PRD-Acceptance-Criteria.md) |
+| 2 | Spesifikasi teknis yang disepakati | [Team 1 Merged Implementation Specification](docs/04-technical-design/Team1-Merged-Implementation-Specification.md) |
+| 3 | Keputusan arsitektur dan teknologi | [Keputusan Teknis Team 1](docs/05-decisions/Team1-Technical-Decisions.md) |
+| 4 | Implementasi aktual | [Panduan Frontend](docs/07-frontend/panduan-frontend.md), [Ringkasan Backend](docs/08-backend/ringkasan-backend.md) |
+| 5 | Kontrak integrasi Frontend–Backend | [Integrasi Frontend dan Backend](docs/04-technical-design/integrasi-frontend-backend.md) |
+| 6 | Bukti pengujian | [Pengujian Frontend](docs/09-testing/pengujian-frontend.md), [Pengujian Backend](docs/09-testing/pengujian-backend.md) |
+| 7 | Status deployment produksi | [Deployment dan Verifikasi Produksi](docs/10-deployment-dan-submission/deployment-dan-verifikasi-produksi.md) |
+
+Dokumen pendukung:
+
+- Perencanaan: [Gantt Schedule](docs/02-project-planning/Team1-Gantt-Schedule.xlsx), [Project Presentation](docs/02-project-planning/Team1-Project-Presentation.pdf)
+- Deliverables dan submission: [Deliverables dan Submission](docs/10-deployment-dan-submission/deliverables-dan-submission.md)
+- Alur kerja: [Alur Kerja Pengembangan](docs/06-team-workflow/Team1-Development-Workflow.md), [Panduan Dokumentasi](docs/06-team-workflow/panduan-dokumentasi.md)
+- Arsip: [Backend Technical Proposal](docs/archive/Backend-Technical-Proposal.md), [T1-05 Review and Fit Feedback Data Model](docs/archive/T1-05-Review-and-Fit-Feedback-Data-Model.md)
+
+## 4. Status Proyek Saat Ini
+
+Status dicek terhadap source code pada 14 Desember 2026. Arti setiap kolom:
+
+- **Implemented**: ada di source code branch `main`.
+- **Tested**: ada hasil tes yang tercatat dan dapat ditelusuri.
+- **Deployed**: berjalan di URL publik.
+- **Verified**: perilaku end-to-end di produksi sudah dicek dengan bukti.
+
+| Kemampuan | Implemented | Tested | Deployed | Verified |
+|---|---|---|---|---|
+| Endpoint review summary (BE) | Ya | Unit test tersedia; hasil NOT VERIFIED | Dilaporkan sudah dicek tim; bukti PERLU DIISI | NOT VERIFIED |
+| Number of Reviews dan empty state (FE) | Ya | Unit test tersedia; hasil 61 tes hanya dari working tree lokal, NOT VERIFIED terhadap `main` | URL Vercel didokumentasikan; README FE menyebut mode mock | NOT VERIFIED |
+| Overall Fitting, distribusi, dan seri `MIXED` (FE + BE) | Ya | Unit test tersedia di FE dan BE; hasil NOT VERIFIED | Sama dengan di atas | NOT VERIFIED |
+| CTA customer support (formulir Formspree) | Ya (FE) | Unit test tersedia; delivery email NOT VERIFIED | Sama dengan di atas | NOT VERIFIED |
+| Pembaruan otomatis melalui polling | Ya (FE) | Unit test tersedia; hasil NOT VERIFIED | Sama dengan di atas | NOT VERIFIED |
+| Pembaruan melalui SSE | Sebagian: endpoint dan klien ada, BE tidak mengirim event | Tes BE memanggil `publish()` secara langsung | — | NOT VERIFIED |
+| Integrasi produksi FE → BE | — | NOT VERIFIED | — | **PENDING** |
+| Daftar dan filter review | Mode mock saja (FE) | — | — | — |
+
+Perbedaan antara rencana dan implementasi yang masih **PERLU KONFIRMASI** (polling vs SSE, nama key distribusi, presisi persentase, framework pengujian, env CTA support, port Backend lokal): lihat [Integrasi Frontend dan Backend](docs/04-technical-design/integrasi-frontend-backend.md) §4.
+
+Bukti yang masih **PERLU DIISI**:
+
+- Persetujuan SDC untuk stack teknologi.
+- Notulen meeting dan pembagian tugas aktual.
+- Task card Jira lengkap (PIC, prasyarat, AC/DoD, story point) dan rekap beban kerja.
+- Hasil tes FE dan BE terhadap commit yang dikumpulkan.
+- Bukti verifikasi deployment dan integrasi produksi.
+- Link submission final dan commit yang dikumpulkan.
+
+Rincian: [Deliverables dan Submission](docs/10-deployment-dan-submission/deliverables-dan-submission.md) dan [Deployment dan Verifikasi Produksi](docs/10-deployment-dan-submission/deployment-dan-verifikasi-produksi.md).
+
+## 5. Ringkasan Teknologi
+
+| Bagian | Teknologi yang digunakan di kode |
 |---|---|
-| `01-project-overview/` | Project overview and implementation brief |
-| `02-project-planning/` | Gantt schedule, milestones, and presentation deck |
-| `03-requirements/` | User stories and acceptance criteria |
-| `04-technical-design/` | Backend design, data model, API contract, and architecture |
-| `05-decisions/` | Technical decisions and decision records |
-| `06-team-workflow/` | Git workflow, contribution guidelines, and collaboration rules |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Vitest + Testing Library |
+| Backend | NestJS, TypeScript, Prisma ORM, PostgreSQL (Supabase menurut dokumentasi BE), Jest, Swagger |
+| Deployment (didokumentasikan) | Frontend di Vercel, Backend di Render |
 
----
+Pemilihan teknologi wajib mendapat persetujuan SDC. Bukti persetujuan: **PERLU DIISI**.
 
-## 4. Agreed Technical Direction
+## 6. Tanggung Jawab Data dan API
 
-The following decisions are recorded in the Team 1 project presentation:
+- Backend menghitung jumlah review dan agregasi fitting, lalu selalu mengirim **agregat terbaru**, bukan increment.
+- Frontend menampilkan data dari Backend dan menangani state loading, kosong, dan error.
+- `reviewCount` dan `fitSummary.totalResponses` adalah dua angka berbeda: review tanpa fit feedback ikut dihitung di `reviewCount`, tetapi tidak masuk distribusi fitting.
 
-| Topic | Current direction |
-|---|---|
-| Repository strategy | Polyrepo |
-| Real-time update mechanism | Polling |
-| Polling interval | 10 seconds |
-| Fit feedback | Optional / nullable |
-| Tied fitting result | `MIXED` |
-| Frontend responsibility | Display review count and fitting summary |
-| Backend responsibility | Calculate and provide aggregated review data |
+Endpoint utama: `GET /products/:productId/review-summary`. Kontrak lengkap dan perbedaannya dari implementasi: [Integrasi Frontend dan Backend](docs/04-technical-design/integrasi-frontend-backend.md).
 
-### Proposed Technology Stack
+## 7. Perencanaan dan Manajemen Task
 
-The project presentation describes the following implementation stack:
+- **Gantt Schedule:** tanggal rencana, PIC, story point, milestone, dan dependensi. Status task di file Gantt belum diperbarui.
+- **Jira:** pembagian task dan progres. [Team 1 Backlog](https://setiawanhennie.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
+- **GitHub:** source code, dokumentasi, dan Pull Request.
 
-**Frontend**
-- Next.js
-- React
-- Tailwind CSS
+## 8. Cara Memelihara Dokumentasi
 
-**Backend**
-- NestJS
-- Prisma ORM
-- PostgreSQL
+1. Ikuti [Panduan Dokumentasi](docs/06-team-workflow/panduan-dokumentasi.md): label status, hierarki dokumen, penulisan, dan keamanan.
+2. Lakukan perubahan melalui branch dan Pull Request, dengan pesan commit Conventional Commits (misalnya `docs: update deployment status`).
+3. Tautkan dokumen terkait, jangan menyalin isinya.
+4. Jangan menghapus label `PERLU DIISI`, `PENDING`, `NOT VERIFIED`, atau `PERLU KONFIRMASI` sebelum buktinya tersedia. Kaitkan bukti dengan commit, PR, hasil tes, atau deployment.
+5. Jangan commit secret, connection string, atau data pribadi.
+6. Dokumen yang digantikan dipindahkan ke `docs/archive/` dengan catatan historis, bukan dihapus.
 
-Technology selection must follow the project requirement for SDC approval. Refer to the technical design documents for implementation details and any outstanding confirmation.
-
----
-
-## 5. Data and API Responsibilities
-
-The backend is responsible for calculating review and fitting aggregates.
-
-The frontend is responsible for displaying the data returned by the backend.
-
-The review summary API is intended to provide:
-- Product review count.
-- Total valid fitting responses.
-- Overall fitting result.
-- Distribution counts and percentages for all three fitting categories.
-
-The agreed API contract and implementation details should be maintained consistently between the frontend and backend repositories.
-
-**Important:** Review count and fitting response count represent different values. Reviews without fitting feedback still contribute to the total review count, but not to the fitting distribution.
-
----
-
-## 6. Project Planning and Task Management
-
-Team 1 uses the following project management references:
-
-- **Gantt Schedule:** Planned task dates, task owners, story points, milestones, and dependencies.
-- **Jira:** Task assignments, descriptions, acceptance criteria, estimates, and implementation progress.
-- **GitHub:** Source code, documentation, collaboration, and Pull Requests.
-
-The Gantt schedule is the reference for planned project scheduling and task ownership. Jira is used to manage task execution and current progress.
-
-All team members should refer to the Jira backlog when selecting and updating their assigned tasks.
-
----
-
-## 7. Development Workflow
-
-Team 1 uses the development workflow documented in the project repository. The workflow is proposed for team review and agreement.
-
-### Branch Strategy
-
-- `main` is the primary stable branch.
-- Each task should be developed on a separate branch.
-- Developers should not commit implementation changes directly to `main`.
-
-Example branch names:
-
-```text
-feature/review-count
-feature/review-summary
-feature/fit-aggregation
-feature/fit-distribution
-feature/review-polling
-test/review-summary
-fix/review-empty-state
-```
-
-### Pull Request Workflow
-
-1. Select an assigned task from Jira.
-2. Update the local `main` branch.
-3. Create a task-specific branch.
-4. Implement the assigned task.
-5. Commit changes using Conventional Commits.
-6. Push the branch to GitHub.
-7. Open a Pull Request targeting `main`.
-8. Request a code review from another team member.
-9. Address review comments.
-10. Merge after the required team review and approval.
-
-### Commit Convention
-
-Team 1 proposes using Conventional Commits for clear and consistent commit history.
-
-Examples:
-
-```text
-feat: implement review count
-feat: add fitting distribution
-feat: implement review summary polling
-fix: handle empty fitting data
-test: add aggregation unit tests
-docs: update project documentation
-```
-
-For the complete collaboration guidelines, see [Team 1 Development Workflow](docs/06-team-workflow/Team1-Development-Workflow.md).
-
----
-
-## 8. Environment and Security
-
-Each application repository should provide an `.env.example` file documenting the required environment variables.
-
-Rules:
-- Never commit `.env` or `.env.local` files containing local credentials.
-- Never commit database passwords, API keys, or private tokens.
-- Keep environment examples free of real secrets.
-- Share access credentials through an approved secure method.
-- Frontend environment variables exposed to the browser must not contain private secrets.
-
-Refer to the individual frontend and backend README files for application-specific setup instructions.
-
----
-
-## 9. Project References
-
-The following documents provide detailed project information.
-
-### Project Overview
-- [PRD Implementation](docs/01-project-overview/PRD-Implementation.docx)
-- [Original WeRent PRD](docs/01-project-overview/WeRent-PRD.pdf)
-
-### Project Planning
-- [Team 1 Project Presentation](docs/02-project-planning/Team1-Project-Presentation.pdf)
-- [Team 1 Gantt Schedule](docs/02-project-planning/Team1-Gantt-Schedule.xlsx)
-
-### Requirements
-- [Frontend PRD and Acceptance Criteria](docs/03-requirements/Frontend-PRD-Acceptance-Criteria.md)
-
-### Technical Design
-- [Backend Technical Proposal](docs/04-technical-design/Backend-Technical-Proposal.md)
-- [T1-05 Review and Fit Feedback Data Model](docs/04-technical-design/T1-05-Review-and-Fit-Feedback-Data-Model.md)
-
-### Technical Decisions
-- [Team 1 Technical Decisions](docs/05-decisions/Team1-Technical-Decisions.md)
-
-### Team Workflow
-- [Team 1 Development Workflow](docs/06-team-workflow/Team1-Development-Workflow.md)
-
----
-
-## 10. Important Project Links
-
-| Resource | Link |
-|---|---|
-| GitHub Organization | [Kijang-Lari](https://github.com/Kijang-Lari) |
-| Documentation Repository | [We-Rent-Docs](https://github.com/Kijang-Lari/We-Rent-Docs) |
-| Frontend Repository | [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) |
-| Backend Repository | [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend) |
-| Jira Project | [Team 1 Backlog](https://setiawanhennie.atlassian.net/jira/software/projects/KAN/boards/2/backlog) |
-
----
-
-## 11. Documentation Maintenance
-
-This repository is maintained as the central documentation reference for WeRent Team 1.
-
-When project requirements or technical decisions change:
-
-1. Update the relevant documentation.
-2. Ensure frontend and backend references remain consistent.
-3. Record important technical decisions.
-4. Communicate relevant changes to affected team members.
-
-Documents describing proposals or pending decisions should be clearly identified as drafts until the team agrees on them.
+Alur Git untuk kode dijelaskan di [Alur Kerja Pengembangan](docs/06-team-workflow/Team1-Development-Workflow.md).
 
 ---
 

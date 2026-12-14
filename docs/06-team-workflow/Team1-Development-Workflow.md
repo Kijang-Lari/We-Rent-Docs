@@ -1,22 +1,24 @@
-# Team 1 — Development Workflow
+# Team 1 — Alur Kerja Pengembangan
 
-This document describes the proposed Git collaboration workflow for WeRent Team 1.
+Terakhir diperbarui: 14 Desember 2026
 
-## 1. Repository Structure
+Dokumen ini menjelaskan usulan alur kolaborasi Git untuk WeRent Team 1. Aturan khusus dokumentasi ada di [Panduan Dokumentasi](panduan-dokumentasi.md).
 
-Team 1 uses three separate repositories:
+## 1. Struktur Repository
 
-- [We-Rent-Docs](https://github.com/Kijang-Lari/We-Rent-Docs) — project documentation.
-- [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) — frontend application.
-- [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend) — backend application.
+Team 1 menggunakan tiga repository terpisah:
 
-## 2. Branch Strategy
+- [We-Rent-Docs](https://github.com/Kijang-Lari/We-Rent-Docs): dokumentasi proyek.
+- [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend): aplikasi Frontend.
+- [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend): aplikasi Backend.
 
-- `main` is the primary stable branch.
-- Each task should be developed on a separate branch.
-- Developers should not commit implementation changes directly to `main`.
+## 2. Strategi Branch
 
-Example branch names:
+- `main` adalah branch utama yang stabil.
+- Setiap task dikerjakan di branch terpisah.
+- Developer tidak melakukan commit perubahan implementasi langsung ke `main`.
+
+Contoh nama branch:
 
 ```text
 feature/review-count
@@ -28,24 +30,24 @@ test/review-summary
 fix/review-empty-state
 ```
 
-## 3. Development Workflow
+## 3. Alur Pengembangan
 
-1. Select an assigned task from Jira.
-2. Check its description, prerequisites, and acceptance criteria.
-3. Update the local `main` branch.
-4. Create a task-specific branch.
-5. Implement the assigned task.
-6. Make small, focused commits.
-7. Push the branch to GitHub.
-8. Create a Pull Request targeting `main`.
-9. Request code review from another team member.
-10. Address review comments and merge after approval.
+1. Pilih task yang sudah di-assign di Jira.
+2. Periksa deskripsi, prasyarat, dan acceptance criteria task tersebut.
+3. Perbarui branch `main` lokal.
+4. Buat branch khusus untuk task tersebut.
+5. Kerjakan task.
+6. Buat commit kecil dan fokus.
+7. Push branch ke GitHub.
+8. Buat Pull Request ke `main`.
+9. Minta code review dari anggota tim lain.
+10. Tindak lanjuti komentar review, lalu merge setelah disetujui.
 
-## 4. Commit Convention
+## 4. Konvensi Commit
 
-Team 1 follows Conventional Commits.
+Team 1 menggunakan Conventional Commits.
 
-Examples:
+Contoh:
 
 ```text
 feat: implement review count
@@ -56,43 +58,43 @@ test: add aggregation unit tests
 docs: update project documentation
 ```
 
-## 5. Environment Configuration
+## 5. Konfigurasi Environment
 
-Each application repository should provide an `.env.example` file.
+Setiap repository aplikasi perlu menyediakan file `.env.example`.
 
-Rules:
+Aturan:
 
-- Keep actual credentials in local environment files.
-- Never commit `.env` or `.env.local` files containing secrets.
-- Do not expose database credentials or private API keys.
-- Share required access through an approved secure method.
+- Simpan credential asli di file environment lokal.
+- Jangan commit file `.env` atau `.env.local` yang berisi secret.
+- Jangan mengekspos credential database atau API key privat.
+- Bagikan akses yang diperlukan melalui metode aman yang disetujui tim.
 
-## 6. Pull Request Guidelines
+## 6. Panduan Pull Request
 
-Each Pull Request should:
+Setiap Pull Request sebaiknya:
 
-- Have a descriptive title.
-- Reference the related Jira task.
-- Explain the changes made.
-- Include relevant test results.
-- Include screenshots or a short recording when changes affect the UI.
-- Be reviewed by another team member.
-- Address required review comments before merging.
+- Memiliki judul yang deskriptif.
+- Merujuk task Jira terkait.
+- Menjelaskan perubahan yang dibuat.
+- Menyertakan hasil tes yang relevan.
+- Menyertakan screenshot atau rekaman singkat jika mengubah UI.
+- Direview oleh anggota tim lain.
+- Menyelesaikan komentar review yang wajib sebelum merge.
 
-## 7. Task Tracking
+## 7. Pelacakan Task
 
-Jira is used to track task assignments and implementation progress.
+Jira dipakai untuk melacak pembagian task dan progres implementasi.
 
-Developers should keep their Jira issues updated as work progresses.
+Developer perlu memperbarui issue Jira masing-masing seiring progres pekerjaan.
 
-The Gantt schedule remains the reference for planned dates, PICs, story points, and project milestones.
+Gantt schedule tetap menjadi acuan untuk tanggal rencana, PIC, story point, dan milestone proyek.
 
 **Jira Board:** [Team 1 Backlog](https://setiawanhennie.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 
-## 8. Documentation Updates
+## 8. Pembaruan Dokumentasi
 
-When implementation changes affect the API contract, architecture, environment configuration, or agreed technical decisions, update the relevant project documentation and inform the affected team members.
+Jika perubahan implementasi memengaruhi kontrak API, arsitektur, konfigurasi environment, atau keputusan teknis yang sudah disepakati, perbarui dokumentasi proyek terkait dan informasikan anggota tim yang terdampak. Lihat [Panduan Dokumentasi](panduan-dokumentasi.md).
 
 ---
 
-**WeRent Team 1 — Development Workflow**
+**WeRent Team 1 — Alur Kerja Pengembangan**

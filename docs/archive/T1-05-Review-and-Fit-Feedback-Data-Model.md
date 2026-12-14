@@ -1,3 +1,15 @@
+> **Dokumen historis (diarsipkan pada 14 Desember 2026)**
+>
+> Dokumen desain T1-05 ini disimpan tanpa perubahan isi sebagai catatan riwayat. Sebagian isinya **sudah digantikan**:
+>
+> - Kontrak API pada §8 (`totalReviews`, `responseCount`, field `status` dengan `AVAILABLE`/`NO_DATA`/`TIED`, persentase satu desimal) digantikan oleh kontrak di [Team 1 Merged Implementation Specification](../04-technical-design/Team1-Merged-Implementation-Specification.md) §10.
+> - Rekomendasi real-time pada §8.2 dan §11 digantikan oleh keputusan polling di [Keputusan Teknis Team 1](../05-decisions/Team1-Technical-Decisions.md).
+> - Data model dan aturan agregasi di dokumen ini menjadi dasar Merged Specification §8–§9. Skema yang benar-benar dipakai ada di repository Backend (`prisma/schema.prisma`); lihat [Ringkasan Backend](../08-backend/ringkasan-backend.md).
+>
+> Lokasi asal: `docs/04-technical-design/T1-05-Review-and-Fit-Feedback-Data-Model.md`.
+
+---
+
 # WeRent — Team 1
 
 ## Dokumen Desain Teknis T1-05: Review dan Fit-Feedback Data Model

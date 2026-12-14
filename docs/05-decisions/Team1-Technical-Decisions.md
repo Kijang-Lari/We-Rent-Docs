@@ -1,86 +1,109 @@
-# Team 1 — Technical Decisions
+# Team 1 — Keputusan Teknis
 
-This document records the technical decisions presented by WeRent Team 1.
+Terakhir diperbarui: 14 Desember 2026
 
-## 1. Repository Strategy
+Dokumen ini mencatat keputusan teknis yang dipresentasikan oleh WeRent Team 1. Status implementasi dan perbedaan antara keputusan dan kode dicatat terpisah di [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md).
 
-**Decision:** Polyrepo
+## 1. Strategi Repository
 
-Frontend, Backend, and Documentation are maintained in separate repositories.
+**Keputusan:** Polyrepo.
 
-## 2. Real-Time Update Mechanism
+Frontend, Backend, dan dokumentasi dikelola di repository terpisah.
 
-**Decision:** Polling
+## 2. Mekanisme Pembaruan Real-time
 
-- Frontend requests the latest review summary periodically.
-- Polling interval: 10 seconds.
-- The same review summary API is used to retrieve updated data.
-- Updates may have a delay of up to approximately 10 seconds.
+**Keputusan:** Polling.
+
+- Frontend meminta review summary terbaru secara berkala.
+- Interval polling: 10 detik.
+- Endpoint review summary yang sama dipakai untuk mengambil data terbaru.
+- Pembaruan dapat tertunda hingga sekitar 10 detik.
 
 ## 3. Fit Feedback
 
-**Decision:** Fit feedback is optional (nullable).
+**Keputusan:** Fit feedback bersifat opsional (nullable).
 
-Reviews without fit feedback are still included in the total review count but excluded from the fitting distribution.
+Review tanpa fit feedback tetap dihitung dalam total review, tetapi tidak dihitung dalam distribusi fitting.
 
-## 4. Overall Fitting Tie Condition
+## 4. Kondisi Seri pada Overall Fitting
 
-**Decision:** Use `MIXED`.
+**Keputusan:** Gunakan `MIXED`.
 
-When two or more fitting categories have the same highest count, the overall fitting result is `MIXED`.
+Jika dua kategori fitting atau lebih memiliki jumlah tertinggi yang sama, hasil overall fitting adalah `MIXED`.
 
-The fitting distribution remains visible.
+Distribusi fitting tetap ditampilkan.
 
-## 5. API Response Contract
+## 5. Kontrak Respons API
 
-**Decision:** Use the Frontend API contract presented by Team 1.
+**Keputusan:** Gunakan kontrak API versi Frontend yang dipresentasikan Team 1.
 
-The review summary response includes:
+Respons review summary berisi:
 
 - `reviewCount`
 - `fitSummary.totalResponses`
 - `fitSummary.overallFit`
 - `fitSummary.distribution`
 
-The distribution contains:
+Distribusi berisi:
+
 - `runsSmall`
 - `trueToSize`
 - `runsLarge`
 
-Each category provides its count and percentage.
+Setiap kategori memiliki nilai count dan persentase.
 
-## 6. Frontend and Backend Responsibilities
+## 6. Tanggung Jawab Frontend dan Backend
 
 **Frontend**
-- Display review count.
-- Display overall fitting.
-- Display fitting distribution.
-- Handle loading, empty, and error states.
-- Poll the review summary API.
+
+- Menampilkan jumlah review.
+- Menampilkan overall fitting.
+- Menampilkan distribusi fitting.
+- Menangani state loading, kosong, dan error.
+- Melakukan polling ke API review summary.
 
 **Backend**
-- Calculate total review count.
-- Aggregate fitting feedback.
-- Calculate distribution counts and percentages.
-- Return the latest review summary.
 
-## 7. Technology Direction
+- Menghitung total review.
+- Mengagregasi fit feedback.
+- Menghitung count dan persentase distribusi.
+- Mengembalikan review summary terbaru.
 
-The project presentation describes the following stack:
+## 7. Arah Teknologi
+
+Presentasi proyek menyebutkan stack berikut:
 
 **Frontend**
+
 - Next.js
 - React
 - Tailwind CSS
 
 **Backend**
+
 - NestJS
 - Prisma ORM
 - PostgreSQL
 
-The project implementation brief requires framework and technology choices to receive SDC approval. This document records the direction presented by the team; it does not independently establish that approval has been granted.
+Implementation brief mewajibkan pilihan framework dan teknologi mendapat persetujuan SDC. Dokumen ini mencatat arah yang dipresentasikan tim dan **tidak** membuktikan bahwa persetujuan tersebut sudah diberikan. Bukti persetujuan SDC: **PERLU DIISI**.
 
-## Reference
+## 8. Perlu Konfirmasi Tim
 
-- `Team1-Project-Presentation.pdf`
-- `Revou Project PRD Implementation.docx`
+Bagian ini **bukan** keputusan. Daftar ini mencatat perbedaan antara keputusan di atas (atau Merged Specification) dan implementasi aktual yang ditemukan pada 14 Desember 2026. Tim perlu memutuskan apakah dokumen keputusan atau kodenya yang diperbarui.
+
+| Topik | Keputusan / rencana | Implementasi aktual | Status |
+|---|---|---|---|
+| Polling vs SSE | Polling (§2) | Polling aktif; endpoint dan klien SSE juga tersedia, tetapi Backend belum mengirim event | PERLU KONFIRMASI |
+| Nama key distribusi | `runsSmall`, `trueToSize`, `runsLarge` (§5) | Backend mengirim `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE`; Frontend mengadaptasinya | PERLU KONFIRMASI |
+| Presisi persentase | Bilangan bulat (Merged Spec §2 no. 8) | Hingga dua desimal, total tepat 100.00 | PERLU KONFIRMASI |
+| Framework pengujian Frontend | Jest + RTL + Playwright (Merged Spec §2 no. 16) | Vitest + Testing Library | PERLU KONFIRMASI |
+| Env CTA support | `NEXT_PUBLIC_CUSTOMER_SUPPORT_URL` (Merged Spec §2 no. 18) | `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | PERLU KONFIRMASI |
+| Port Backend lokal | Tidak ditetapkan | Dokumentasi Backend `3001`, default Frontend `3002` | PERLU KONFIRMASI |
+
+Rincian dan sumber setiap baris: [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md) §4.
+
+## Referensi
+
+- [Team 1 Project Presentation](../02-project-planning/Team1-Project-Presentation.pdf)
+- [PRD Implementation](../01-project-overview/PRD-Implementation.docx)
+- [Team 1 Merged Implementation Specification](../04-technical-design/Team1-Merged-Implementation-Specification.md)

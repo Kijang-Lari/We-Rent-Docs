@@ -1,3 +1,9 @@
+> **Catatan konsistensi (ditambahkan 14 Desember 2026)**
+>
+> Dokumen ini adalah analisis requirement Frontend pada Sprint 0. Di beberapa bagian (AC-FE-13 dan "Catatan Penyelarasan dengan Backend") dokumen ini memakai nama `totalFitResponses` dan `fitDistribution`, sedangkan kontraknya sendiri memakai `totalResponses` dan `distribution`. Nama yang disepakati ada di [Team 1 Merged Implementation Specification](../04-technical-design/Team1-Merged-Implementation-Specification.md) §3 dan §10. Isi di bawah tidak diubah.
+
+---
+
 # WeRent Frontend - Analisis PRD dan Finalisasi Acceptance Criteria
 
 ## Tim Frontend

@@ -1,3 +1,11 @@
+> **Catatan status dokumen (ditambahkan 14 Desember 2026)**
+>
+> Dokumen ini adalah **spesifikasi teknis yang disepakati** (rencana) dan tetap menjadi acuan teknis Team 1. Isi di bawah tidak diubah.
+>
+> Implementasi aktual di repository Frontend dan Backend **berbeda di beberapa hal** dari rencana ini, antara lain nama key distribusi, presisi persentase, endpoint SSE, framework pengujian, dan environment variable CTA support. Perbedaan tersebut belum menjadi keputusan tim dan dicatat sebagai `PERLU KONFIRMASI` di [Integrasi Frontend dan Backend](integrasi-frontend-backend.md). Jangan menganggap rencana ini sebagai deskripsi kode saat ini.
+
+---
+
 # WeRent — Team 1
 ## Dokumen Gabungan Backend + Frontend (Versi FE-First)
 
