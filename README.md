@@ -84,7 +84,7 @@ File asli disimpan tanpa perubahan di [`docs/reference/`](docs/reference/).
 | [Team1-Project-Presentation.pdf](docs/reference/Team1-Project-Presentation.pdf) | Team 1 | Presentasi rencana implementasi (9 halaman), termasuk technology stack yang dipresentasikan kepada SDC |
 | [WeRent-Frontend-Fitur-dan-Demo.pptx](docs/reference/WeRent-Frontend-Fitur-dan-Demo.pptx) | Team 1 | Presentasi fitur dan demo Frontend (12 slide) |
 
-Gambar ERD ada di [`docs/assets/`](docs/assets/). Dokumen kerja lama ada di [`docs/archive/`](docs/archive/README.md).
+Gambar ERD ada di [`docs/assets/`](docs/assets/). Dokumen kerja lama dan bahan asli proyek, dari Team 1, tim atau kontributor lain, dan SDC, disimpan sebagai catatan sejarah di [`docs/archive/`](docs/archive/README.md). Isinya bukan acuan terkini.
 
 ## Struktur repository
 
@@ -101,5 +101,5 @@ docs/
 ├── submission.md
 ├── assets/          Gambar ERD
 ├── reference/       File asli dari RevoU dan Team 1
-└── archive/         Dokumen kerja lama
+└── archive/         Dokumen kerja lama dan bahan asli (catatan sejarah)
 ```
