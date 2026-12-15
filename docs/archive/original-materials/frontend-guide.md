@@ -1,10 +1,6 @@
 # Panduan aplikasi Frontend WeRent
 
-Dokumen ini menjelaskan implementasi dalam repository [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend) pada 14 Desember 2026. Audiens: anggota FE/BE, reviewer, dan penguji. Status fitur berasal dari inspeksi kode, bukan klaim kelulusan integrasi produksi atau seluruh PRD.
-
-> **Catatan pemindahan:** Pada 14 Desember 2026 dokumen ini dipindahkan dari root repository dokumentasi ke `docs/07-frontend/`, lalu pada 15 Desember 2026 diganti nama dari `panduan-frontend.md` menjadi `frontend-guide.md` sesuai konvensi nama file. Indeks bagian Frontend: [README Frontend](README.md). Source code tetap berada di repository Frontend; dokumen ini hanya merujuknya. Ketidaksesuaian antara rencana dan implementasi dicatat di [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md).
->
-> **Catatan verifikasi:** Klaim inspeksi kode di bawah telah dicocokkan ulang terhadap clone lokal branch `main` repository Frontend pada 14 Desember 2026 untuk hal berikut: daftar route, environment variable di `.env.example`, proxy di `next.config.ts`, endpoint SSE, dan adapter key distribusi. Versi paket pada bagian 2 **NOT VERIFIED** karena `node_modules` tidak tersedia pada clone tersebut dan sebagian dependency memakai `latest`.
+Dokumen ini menjelaskan implementasi dalam repository pada 14 Desember 2026. Audiens: anggota FE/BE, reviewer, dan penguji. Status fitur berasal dari inspeksi kode, bukan klaim kelulusan integrasi produksi atau seluruh PRD.
 
 ## 1. Tujuan dan cakupan
 
@@ -15,10 +11,10 @@ Pengguna dapat memeriksa produk sewa, melihat jumlah ulasan, serta menilai kecoc
 | Detail produk            | Service API dan mock tersedia             | Memerlukan produk valid di BE saat mode API                                        |
 | Number of Review         | Ringkasan REST dan cache bersama          | Count dihitung BE; bukan panjang kartu di layar                                    |
 | Overall Fitting          | Distribusi dan label overall dari agregat | Fitting invalid menyembunyikan grafik, count valid tetap dipertahankan             |
-| Pembaruan otomatis       | Polling; SSE opsional                     | Endpoint SSE BE ada, tetapi belum mengirim event. **PERLU KONFIRMASI** (polling vs SSE) |
+| Pembaruan otomatis       | Polling; SSE opsional                     | SSE membutuhkan endpoint dan infrastruktur BE                                      |
 | Daftar/filter review     | Contoh lokal dalam mode mock              | Belum mengambil detail review dari BE; label Photos/Videos saat ini memfilter foto |
 | Suka review              | State UI lokal                            | Tidak persisten dan tidak dikirim ke BE                                            |
-| Bantuan ukuran           | POST ke Formspree                         | Penerimaan inbox perlu diuji tim. Nama env berbeda dari rencana: **PERLU KONFIRMASI** |
+| Bantuan ukuran           | POST ke Formspree                         | Penerimaan inbox perlu diuji tim                                                   |
 | Checkout / tambah review | Belum tersedia                            | ADD disabled; tidak ada form submit review                                         |
 
 ## 2. Teknologi dan alasan penggunaan
@@ -38,11 +34,11 @@ Versi berikut adalah snapshot paket lokal saat dokumentasi dibuat. Beberapa depe
 
 ## 3. Instalasi dan konfigurasi
 
-Ikuti bagian *Menjalankan aplikasi* di [README Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/README.md). Backend merupakan proyek terpisah; perintah migrasi, seed, dan menjalankan BE harus mengikuti dokumentasi BE. File [`docs/seed/`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/seed) di repository Frontend adalah bahan koordinasi data, bukan perintah instalasi FE.
+Ikuti [mulai cepat](../README.md). Backend merupakan proyek terpisah; perintah migrasi, seed, dan menjalankan BE harus mengikuti dokumentasi BE. File `docs/seed/` adalah bahan koordinasi data, bukan perintah instalasi FE.
 
 | Environment                        | Nilai contoh                      | Fungsi                                                                           |
 | ---------------------------------- | --------------------------------- | -------------------------------------------------------------------------------- |
-| `API_BASE_URL`                     | `http://localhost:3002`           | Tujuan proxy Next.js di sisi server. **PERLU KONFIRMASI:** dokumentasi BE memakai port lokal `3001` |
+| `API_BASE_URL`                     | `http://localhost:3002`           | Tujuan proxy Next.js di sisi server                                              |
 | `NEXT_PUBLIC_API_BASE_URL`         | `/api/backend`                    | Prefix request browser                                                           |
 | `NEXT_PUBLIC_USE_MOCK_API`         | `false`                           | `false` persis mengaktifkan API; nilai lainnya termasuk tidak diisi memakai mock |
 | `NEXT_PUBLIC_REALTIME_MODE`        | `polling`                         | `polling` menonaktifkan SSE; gunakan `sse` untuk integrasi SSE                   |
@@ -120,9 +116,7 @@ Contoh respons produk:
 
 `id` wajib sesuai request; nama berupa string; deskripsi/gambar string atau null; harga finite dan tidak negatif; durasi integer positif. Request produk memiliki timeout 10 detik dan mendukung pembatalan.
 
-Respons minimal summary adalah `{"reviewCount": 0}`. Count harus integer tidak negatif. Fitting bersifat opsional; key distribusi enum dari BE diadaptasi ke model UI. Respons fitting yang tidak konsisten tidak menghilangkan count valid. Lihat [kontrak rinci di repository Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/review-count-backend-contract.md) (salinan referensi: [snapshot kontrak](review-count-backend-contract.md)), terutama bagian integrasi fitting BE untuk perilaku adapter saat ini. Prosedur verifikasi polling bersama BE: [Verifikasi polling KAN-19](../09-testing/kan-19-polling-verification.md).
-
-**PERLU KONFIRMASI:** BE saat ini mengirim key distribusi `RUNS_SMALL`/`TRUE_TO_SIZE`/`RUNS_LARGE` dengan persentase hingga dua desimal, sedangkan kontrak yang disepakati memakai `runsSmall`/`trueToSize`/`runsLarge` dan bilangan bulat. Adapter FE menerima kedua format dan mengubahnya ke model UI internal yang memakai key camelCase. Rincian: [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md).
+Respons minimal summary adalah `{"reviewCount": 0}`. Count harus integer tidak negatif. Fitting bersifat opsional; key distribusi enum dari BE diadaptasi ke model UI. Respons fitting yang tidak konsisten tidak menghilangkan count valid. Lihat [kontrak rinci](review-count-backend-contract.md), terutama bagian integrasi fitting BE untuk perilaku adapter saat ini.
 
 Saat API gagal di awal, tampilkan error/retry. Jika refetch gagal setelah data valid tersedia, simpan data terakhir. Detail review, autentikasi aplikasi, serta checkout tidak boleh diasumsikan tersedia dari endpoint summary.
 
@@ -130,13 +124,11 @@ Untuk akses BE langsung, konfigurasi CORS dan cookie perlu disepakati. EventSour
 
 ## 7. Build dan deployment
 
-Gunakan hosting yang menjalankan Next.js/Node server dan mendukung rewrites. Static export saja tidak menyediakan proxy server pada konfigurasi ini.
-
-Status deployment: [README Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/README.md) mencantumkan URL Vercel `https://we-rent-frontend-pi.vercel.app` dan menyatakan versi live memakai data contoh (`NEXT_PUBLIC_USE_MOCK_API=true`). Konfigurasi environment produksi dan integrasi produksi FE ke BE **NOT VERIFIED**. Lihat [Deployment dan Verifikasi Produksi](../10-deployment-and-submission/deployment-and-production-verification.md).
+Gunakan hosting yang menjalankan Next.js/Node server dan mendukung rewrites. Static export saja tidak menyediakan proxy server pada konfigurasi ini. Provider dan URL produksi belum terverifikasi.
 
 1. Pasang dependency dengan `npm ci`; gunakan runtime yang konsisten dengan tim.
 2. Atur environment produksi sebelum build. `API_BASE_URL` harus dapat dijangkau server FE; `localhost:3002` hanya benar jika BE berjalan pada host/network yang sesuai.
-3. Jalankan lint, typecheck, dan tes seperti [panduan pengujian Frontend](../09-testing/frontend-testing.md).
+3. Jalankan lint, typecheck, dan tes seperti [panduan pengujian](frontend-testing.md).
 4. Jalankan `npm run build` (script proyek menggunakan `next build --webpack`).
 5. Jalankan `npm start`, atau start command ekuivalen dari platform.
 6. Uji URL FE, proxy produk/summary, perpindahan route, polling, dan SSE jika diaktifkan. Gunakan HTTPS untuk deployment publik dan endpoint browser yang sesuai.
@@ -161,8 +153,8 @@ Untuk rollback, deploy ulang commit terakhir yang sudah diverifikasi beserta kon
 
 ## 9. Referensi dan pemeliharaan
 
-- PRD WeRent: tersedia di repository dokumentasi sebagai [WeRent-PRD.pdf](../01-project-overview/WeRent-PRD.pdf) dan [PRD-Implementation.docx](../01-project-overview/PRD-Implementation.docx). Saat dokumen ini pertama disusun, PRD belum dapat dibaca dari tautan Google Drive; pemetaan PRD ke implementasi tetap **PERLU DIISI** dan harus divalidasi tim.
-- Sumber implementasi (repository Frontend): [`src/`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/src), [`.env.example`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/.env.example), [`next.config.ts`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/next.config.ts), [`package.json`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/package.json), dan `package-lock.json`.
-- Panduan Next.js terpasang (tersedia setelah `npm ci` di repository Frontend): `node_modules/next/dist/docs/app/getting-started/installation.md` dan `deploying.md`.
+- [PRD WeRent](https://drive.google.com/open?id=1eTDLQRAlhTpghCNxc11-xRf3nkG9HS6m&usp=drive_copy): belum berhasil dibaca melalui akses yang tersedia saat penyusunan; pemetaan PRD harus divalidasi tim.
+- Sumber implementasi: `src/`, `.env.example`, `next.config.ts`, `package.json`, dan `package-lock.json`.
+- Panduan Next.js terpasang: `node_modules/next/dist/docs/app/getting-started/installation.md` dan `deploying.md`.
 
-Setiap perubahan route, API, environment, atau status fitur perlu memperbarui dokumen terkait (di repository Frontend dan dokumen ini) melalui PR. Lihat [Panduan Dokumentasi](../06-team-workflow/documentation-guidelines.md). Simpan bukti uji dan tautan deployment untuk revisi yang benar-benar dikumpulkan.
+Setiap perubahan route, API, environment, atau status fitur perlu memperbarui dokumen terkait dalam PR yang sama. Simpan bukti uji dan tautan deployment untuk revisi yang benar-benar dikumpulkan.
