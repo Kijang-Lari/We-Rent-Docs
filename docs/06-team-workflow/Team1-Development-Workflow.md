@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 14 Desember 2026
 
-Dokumen ini menjelaskan usulan alur kolaborasi Git untuk WeRent Team 1. Aturan khusus dokumentasi ada di [Panduan Dokumentasi](panduan-dokumentasi.md).
+Dokumen ini menjelaskan usulan alur kolaborasi Git untuk WeRent Team 1. Aturan khusus dokumentasi ada di [Panduan Dokumentasi](documentation-guidelines.md).
 
 ## 1. Struktur Repository
 
@@ -93,7 +93,7 @@ Gantt schedule tetap menjadi acuan untuk tanggal rencana, PIC, story point, dan 
 
 ## 8. Pembaruan Dokumentasi
 
-Jika perubahan implementasi memengaruhi kontrak API, arsitektur, konfigurasi environment, atau keputusan teknis yang sudah disepakati, perbarui dokumentasi proyek terkait dan informasikan anggota tim yang terdampak. Lihat [Panduan Dokumentasi](panduan-dokumentasi.md).
+Jika perubahan implementasi memengaruhi kontrak API, arsitektur, konfigurasi environment, atau keputusan teknis yang sudah disepakati, perbarui dokumentasi proyek terkait dan informasikan anggota tim yang terdampak. Lihat [Panduan Dokumentasi](documentation-guidelines.md).
 
 ---
 

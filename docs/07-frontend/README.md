@@ -1,5 +1,9 @@
 # WeRent Frontend
 
+Terakhir diperbarui: 15 Desember 2026
+
+> **Catatan indeks (15 Desember 2026):** Halaman ini adalah indeks bagian Frontend di repository dokumentasi. Dokumen kanonis untuk implementasi Frontend adalah [Panduan Frontend](frontend-guide.md); pengujian ada di [`docs/09-testing/`](../09-testing/). Source code dan README asli tetap berada di repository [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend).
+
 Frontend web mobile untuk melihat detail produk sewa, jumlah review, dan ringkasan kecocokan ukuran (overall fitting). Dibangun dengan Next.js App Router, React, TypeScript, Tailwind CSS, dan TanStack Query.
 
 > Cakupan repository saat ini adalah detail produk dan pengalaman review/fitting. Checkout, pengiriman review, serta daftar review dari backend belum tersedia. Dokumentasi ini tidak menyatakan seluruh PRD WeRent telah selesai.
@@ -11,6 +15,8 @@ Frontend web mobile untuk melihat detail produk sewa, jumlah review, dan ringkas
 
 Versi live di Vercel memakai data contoh (`NEXT_PUBLIC_USE_MOCK_API=true`) karena backend belum terhubung. Setelah backend siap, ubah variabel tersebut menjadi `false`, isi `API_BASE_URL`, lalu redeploy.
 
+**PERLU KONFIRMASI:** pernyataan mode mock di atas berasal dari README Frontend. Backend sudah di-deploy di Render, tetapi konfigurasi environment Vercel saat ini dan sumber data produksi belum diverifikasi. Lihat [Deployment dan Verifikasi Produksi](../10-deployment-and-submission/deployment-and-production-verification.md).
+
 ## Konteks repository dokumentasi
 
 Dokumen ini menjelaskan aplikasi di [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend). Jalankan perintah npm dan konfigurasi environment di checkout frontend, bukan repository We-Rent-Docs.
@@ -21,13 +27,14 @@ Informasi yang ditandai belum terverifikasi pada snapshot perlu dicocokkan denga
 
 ## Dokumentasi
 
-| Dokumen                                                                  | Isi                                                                                                            |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [Panduan aplikasi FE](frontend-guide.md)                            | Setup, teknologi, arsitektur, fitur, panduan pengguna, integrasi, deployment, troubleshooting                  |
-| [Perencanaan dan pengumpulan](project-deliverables.md)              | Pemetaan ketentuan tugas, user stories, task cards, pembagian poin, bukti tim, alur demo, checklist submission |
-| [Pengujian FE](frontend-testing.md)                                 | Perintah pemeriksaan, cakupan tes, skenario manual, pencatatan hasil                                           |
-| [Kontrak review summary dan SSE](review-count-backend-contract.md)  | Payload API, event SSE, fitting, dan koordinasi FE/BE                                                          |
-| [Verifikasi polling KAN-19](review-summary-polling-verification.md) | Prosedur uji polling bersama BE dan bukti untuk tiket                                                          |
+| Dokumen | Isi |
+| --- | --- |
+| [Panduan aplikasi Frontend](frontend-guide.md) | Setup, teknologi, arsitektur, fitur, panduan pengguna, integrasi, deployment, troubleshooting |
+| [Deliverables dan submission](../10-deployment-and-submission/deliverables-and-submission.md) | Pemetaan ketentuan tugas, user stories, task cards, pembagian poin, bukti tim, alur demo, checklist submission |
+| [Pengujian Frontend](../09-testing/frontend-testing.md) | Perintah pemeriksaan, cakupan tes, skenario manual, pencatatan hasil |
+| [Snapshot kontrak review summary dan SSE](review-count-backend-contract.md) | Payload API, event SSE, fitting, dan koordinasi FE/BE (salinan referensi dari repository Frontend) |
+| [Verifikasi polling KAN-19](../09-testing/kan-19-polling-verification.md) | Prosedur uji polling bersama BE dan template bukti untuk tiket |
+| [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md) | Perbandingan kontrak yang disepakati dengan implementasi aktual; perbedaan berstatus PERLU KONFIRMASI |
 
 Markdown adalah sumber utama dokumentasi. PDF dapat diekspor untuk pengumpulan setelah informasi tim dan hasil verifikasi dilengkapi; PDF bukan format wajib dalam ketentuan tugas yang diberikan.
 
@@ -74,11 +81,13 @@ npm start
 - Bantuan ukuran: formulir Formspree dengan status pengiriman dan retry. Keberhasilan penerimaan email harus diverifikasi dengan akun tim.
 - Checkout: tombol `ADD` dinonaktifkan.
 
-Aset gambar dan font Montserrat tersimpan di `public/images/werent` dan `public/fonts`. Tautan repository: [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend). Tautan demo FE tercantum di atas. Ketersediaan deployment, integrasi BE, dan bukti persetujuan tim belum diverifikasi dalam penggabungan dokumentasi ini; lengkapi [checklist submission](project-deliverables.md).
+Aset gambar dan font Montserrat tersimpan di `public/images/werent` dan `public/fonts`. Tautan repository: [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend). Tautan demo FE tercantum di atas. Ketersediaan deployment, integrasi BE, dan bukti persetujuan tim belum diverifikasi dalam penggabungan dokumentasi ini; lengkapi [checklist submission](../10-deployment-and-submission/deliverables-and-submission.md).
 
 ## Materi presentasi dan pengujian
 
 - [Presentasi fitur dan demo FE](WeRent-Frontend-Fitur-dan-Demo.pptx)
-- [Panduan pengujian SSE Team 1](WeRent-Panduan-Pengujian-SSE-Team-1.pdf) — skenario opsional jika tim mengaktifkan SSE.
+- [Panduan pengujian SSE Team 1](../09-testing/WeRent-Panduan-Pengujian-SSE-Team-1.pdf): skenario opsional jika tim mengaktifkan SSE. Koneksi SSE tersedia, tetapi publikasi event di Backend belum diimplementasikan.
+
+Slide 10 presentasi menyebut 61 tes FE lulus. Angka tersebut berasal dari pemeriksaan lokal dan **NOT VERIFIED** terhadap branch `main`; lihat [Pengujian Frontend](../09-testing/frontend-testing.md).
 
 Kode aplikasi, tes otomatis, dan seed tetap berada di repository frontend. Path source code dalam panduan merujuk repository tersebut.

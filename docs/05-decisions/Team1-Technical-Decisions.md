@@ -1,8 +1,8 @@
 # Team 1 — Keputusan Teknis
 
-Terakhir diperbarui: 14 Desember 2026
+Terakhir diperbarui: 15 Desember 2026
 
-Dokumen ini mencatat keputusan teknis yang dipresentasikan oleh WeRent Team 1. Status implementasi dan perbedaan antara keputusan dan kode dicatat terpisah di [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md).
+Dokumen ini mencatat keputusan teknis yang dipresentasikan oleh WeRent Team 1. Status implementasi dan perbedaan antara keputusan dan kode dicatat terpisah di [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md).
 
 ## 1. Strategi Repository
 
@@ -99,8 +99,9 @@ Bagian ini **bukan** keputusan. Daftar ini mencatat perbedaan antara keputusan d
 | Framework pengujian Frontend | Jest + RTL + Playwright (Merged Spec §2 no. 16) | Vitest + Testing Library | PERLU KONFIRMASI |
 | Env CTA support | `NEXT_PUBLIC_CUSTOMER_SUPPORT_URL` (Merged Spec §2 no. 18) | `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | PERLU KONFIRMASI |
 | Port Backend lokal | Tidak ditetapkan | Dokumentasi Backend `3001`, default Frontend `3002` | PERLU KONFIRMASI |
+| Sumber data Frontend produksi | Frontend mengambil data dari Backend | README Frontend menyatakan versi live di Vercel memakai data mock; konfigurasi Vercel saat ini belum diverifikasi | PERLU KONFIRMASI |
 
-Rincian dan sumber setiap baris: [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md) §4.
+Rincian dan sumber setiap baris: [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md) §4.
 
 ## Referensi
 

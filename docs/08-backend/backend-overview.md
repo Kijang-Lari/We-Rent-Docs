@@ -1,6 +1,8 @@
 # Ringkasan Backend
 
-Terakhir diperbarui: 14 Desember 2026
+Terakhir diperbarui: 15 Desember 2026
+
+> Nama file sebelumnya: `ringkasan-backend.md` (diganti nama pada 15 Desember 2026 sesuai konvensi nama file).
 
 Ringkasan ini memudahkan pembaca dokumentasi pusat memahami Backend tanpa membuka source code. Detail implementasi tetap bersumber dari repository [We-Rent-Backend](https://github.com/Kijang-Lari/We-Rent-Backend). Semua fakta di bawah dicek terhadap clone lokal pada 14 Desember 2026 (branch `main`, commit `8bc7ea8`), kecuali bagian yang diberi label lain.
 
@@ -44,7 +46,7 @@ Semua endpoint publik, hanya-baca, tanpa autentikasi.
 | `GET /products/:productId/review-summary` | Jumlah review dan ringkasan fit |
 | `GET /products/:productId/review-summary/events` | Stream SSE. Endpoint ada, tetapi belum ada kode yang mengirim event. |
 
-Bentuk respons dan perbedaannya dari kontrak yang disepakati: lihat [Integrasi Frontend dan Backend](../04-technical-design/integrasi-frontend-backend.md).
+Bentuk respons dan perbedaannya dari kontrak yang disepakati: lihat [Integrasi Frontend dan Backend](../04-technical-design/frontend-backend-integration.md).
 
 ## 4. Data model
 
@@ -68,11 +70,14 @@ Nama variabel dari `.env.example` (nilai tidak dicantumkan): `PORT`, `DATABASE_U
 | [`docs/database.md`](https://github.com/Kijang-Lari/We-Rent-Backend/blob/main/docs/database.md) | Skema, keamanan Supabase, migrasi, seed, deployment Render | Ada di `main` |
 | [`docs/frontend-integration.md`](https://github.com/Kijang-Lari/We-Rent-Backend/blob/docs/frontend-integration/docs/frontend-integration.md) | URL dasar, CORS, polling, keterbatasan SSE | **Hanya di branch `docs/frontend-integration`**; belum di-merge ke `main` per fetch terakhir pada clone lokal |
 | `README.md` | Masih berupa template bawaan NestJS | Ada di `main`; **PERLU DIISI** dengan panduan proyek |
+| `docs/assets/backend-data-model-erd.svg` dan `.png` | Salinan gambar ERD dari repository dokumentasi | Hanya di branch lokal `docs/add-backend-erd` (dibuat di atas `docs/frontend-integration`); status push dan merge **PERLU KONFIRMASI** |
+
+Dokumen kanonis untuk data model adalah [Backend Data Model (ERD)](../04-technical-design/data-model-backend.md) di repository dokumentasi. Jika salinan gambar di repository Backend dipertahankan, keduanya perlu diperbarui bersamaan agar tidak berbeda.
 
 ## 7. Hal yang masih terbuka
 
 - `README.md` Backend belum menjelaskan proyek, setup, environment, dan endpoint: **PERLU DIISI**.
-- SSE: endpoint tersedia tanpa publisher event dan tanpa endpoint pembuatan review. Arah polling atau SSE: **PERLU KONFIRMASI**.
+- SSE: koneksi ke endpoint tersedia, tetapi publikasi event **NOT IMPLEMENTED** (`publish()` tidak dipanggil oleh alur perubahan review mana pun, dan tidak ada endpoint pembuatan review). Arah polling atau SSE: **PERLU KONFIRMASI**.
 - Port lokal: dokumentasi BE `3001`, default FE `3002`: **PERLU KONFIRMASI**.
-- Status pengujian: lihat [Pengujian Backend](../09-testing/pengujian-backend.md).
-- Status deployment: lihat [Deployment dan Verifikasi Produksi](../10-deployment-dan-submission/deployment-dan-verifikasi-produksi.md).
+- Status pengujian: lihat [Pengujian Backend](../09-testing/backend-testing.md).
+- Status deployment: lihat [Deployment dan Verifikasi Produksi](../10-deployment-and-submission/deployment-and-production-verification.md).
