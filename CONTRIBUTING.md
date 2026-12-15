@@ -25,6 +25,12 @@ We-Rent-Docs adalah deliverable proyek untuk ditinjau SDC. Dokumentasi ini harus
 
 Prinsipnya: **ringkas, lalu tautkan ke sumber.** Jika detail implementasi sudah ada di repository aplikasi, cukup tulis ringkasannya di sini dan tautkan ke dokumen aslinya, agar tidak ada dua salinan yang perlu dirawat. Saat menautkan file yang belum ada di `main`, sebutkan nama branch-nya.
 
+Konvensi tautan dan isi repository:
+
+- Gunakan tautan Markdown relatif untuk dokumen di dalam repository ini, misalnya `[Arsitektur](docs/architecture.md)`.
+- Gunakan URL GitHub lengkap saat menautkan file di repository Frontend atau Backend, misalnya `https://github.com/Kijang-Lari/We-Rent-Backend/blob/main/docs/api.md`.
+- Repository ini hanya berisi dokumentasi. Source code aplikasi, `node_modules`, `.next`, `dist`, dan hasil build lainnya tidak disalin ke sini.
+
 ## 3. Peran
 
 | Peran | Orang | Tanggung jawab |
@@ -77,7 +83,7 @@ Aturan penting:
 | `PENDING DECISION` | Menunggu keputusan dari orang yang berwenang dan keputusannya berpengaruh nyata pada proyek |
 | `E1`–`E4` | Level bukti yang sudah terpenuhi, beserta buktinya |
 
-**Masa transisi.** Dokumen lama masih memakai label lain (`PERLU KONFIRMASI`, `PERLU DIISI`, `PENDING`, dan lainnya). Label tersebut tetap berlaku di dokumen lama sampai dokumen itu digantikan. Dokumen di `docs/archive/` tidak diubah, termasuk labelnya.
+**Label di dokumen arsip.** Dokumen di `docs/archive/` masih memakai label lama, seperti `PERLU KONFIRMASI`, `PERLU DIISI`, `PENDING`, dan `TERBUKA`. Dokumen arsip disimpan tanpa perubahan sebagai catatan sejarah, jadi labelnya tidak diganti dan tidak mencerminkan status saat ini. Dokumen kerja lama yang isinya sudah dipindahkan ke dokumentasi sekarang tidak dipertahankan; versi sebelumnya tetap tersedia di riwayat Git. Dokumentasi aktif hanya memakai label di tabel di atas.
 
 ## 7. Bahasa
 

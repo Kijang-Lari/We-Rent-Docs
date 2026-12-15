@@ -240,22 +240,76 @@ Sumber: konfirmasi tim (15 Desember 2026); E2: `prisma/schema.prisma` dan folder
 
 Gambar ERD juga tersedia sebagai [PNG](assets/backend-data-model-erd.png). Repository Backend memiliki salinan ERD di `docs/assets/` pada branch `docs/add-backend-erd`; keberadaannya di `main` Backend belum dikonfirmasi.
 
-### Model
+### Model `Product`
 
-| Model | Field | Catatan |
+| Field | Tipe Prisma | Tipe PostgreSQL | Nullable | Default | Keterangan |
+|---|---|---|---|---|---|
+| `id` | `String` | `TEXT` | Tidak | `@default(uuid())` | Primary key (`Product_pkey`) |
+| `name` | `String?` | `TEXT` | Ya | — | Nama produk |
+| `description` | `String?` | `TEXT` | Ya | — | Deskripsi produk |
+| `rentalPrice` | `Int?` | `INTEGER` | Ya | — | Harga sewa. Dokumentasi Backend menyebut satuannya rupiah utuh untuk satu periode sewa; skema tidak menyimpan satuan |
+| `rentalDurationDays` | `Int?` | `INTEGER` | Ya | — | Lama satu periode sewa (hari) |
+| `imageUrl` | `String?` | `TEXT` | Ya | — | URL gambar produk |
+| `createdAt` | `DateTime` | `TIMESTAMP(3)` | Tidak | `now()` / `CURRENT_TIMESTAMP` | Waktu pembuatan baris; dipakai untuk mengurutkan daftar produk (terbaru dulu) |
+| `reviews` | `Review[]` | — | — | — | Field relasi Prisma, bukan kolom database |
+
+Field detail produk nullable karena ditambahkan setelah tabel `Product` dibuat, sehingga baris lama tetap valid. Respons API meneruskan `null` apa adanya.
+
+### Model `Review`
+
+| Field | Tipe Prisma | Tipe PostgreSQL | Nullable | Default | Keterangan |
+|---|---|---|---|---|---|
+| `id` | `String` | `TEXT` | Tidak | `@default(uuid())` | Primary key (`Review_pkey`) |
+| `productId` | `String` | `TEXT` | Tidak | — | Foreign key ke `Product.id` (`Review_productId_fkey`), memiliki index |
+| `fitFeedback` | `FitFeedback?` | `"FitFeedback"` (enum) | Ya | — | Jawaban fit dari reviewer. `null` berarti tidak ada jawaban: review tetap dihitung di `reviewCount`, tetapi tidak masuk distribusi |
+| `createdAt` | `DateTime` | `TIMESTAMP(3)` | Tidak | `now()` / `CURRENT_TIMESTAMP` | Waktu pembuatan review |
+| `product` | `Product` | — | — | — | Field relasi Prisma, bukan kolom database |
+
+`Review` tidak memiliki kolom rating, teks review, nama reviewer, media, status moderasi, atau `deletedAt`.
+
+Enum `FitFeedback` (tipe enum PostgreSQL `"FitFeedback"`): `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE`. Nilai `MIXED` bukan bagian enum database; nilai itu hanya ada di enum aplikasi `OverallFit` (`src/reviews/dto/review-summary-response.dto.ts`) sebagai hasil perhitungan.
+
+### Relasi, key, dan constraint
+
+| Item | Detail |
+|---|---|
+| Relasi | `Product` 1 — 0..N `Review`. Setiap review wajib terhubung ke tepat satu produk (`productId` NOT NULL) |
+| Primary key | `Product.id` (`Product_pkey`), `Review.id` (`Review_pkey`) |
+| Foreign key | `Review.productId` → `Product.id` (`Review_productId_fkey`), `ON DELETE RESTRICT ON UPDATE CASCADE` |
+| Index | `Review_productId_idx` pada `Review.productId`; mendukung kedua query yang memfilter berdasarkan produk |
+| Unique constraint | Tidak ada selain primary key |
+| Default database | `CURRENT_TIMESTAMP` untuk `Product.createdAt` dan `Review.createdAt` |
+| Default aplikasi | `@default(uuid())` untuk `id` kedua model. UUID dibuat Prisma Client; kolom `id` di database tidak memiliki `DEFAULT` |
+
+### Keamanan di luar `schema.prisma`
+
+Migrasi `20261211110000_secure_team1_tables` menambahkan pengaturan yang tidak dapat ditulis di skema Prisma:
+
+- Row Level Security diaktifkan tanpa policy pada `Product`, `Review`, dan tabel internal Prisma `_prisma_migrations` (jika tabel itu ada).
+- Semua hak akses role Supabase `anon` dan `authenticated` dicabut dari ketiga tabel tersebut, jika role itu ada.
+- Data Team 1 hanya disajikan oleh Backend melalui koneksi databasenya sendiri.
+
+`_prisma_migrations` menyimpan riwayat migrasi Prisma; tabel ini bukan model aplikasi, sehingga tidak ada di ERD.
+
+### Cara data dipakai review summary
+
+| Langkah | Jenis | Implementasi |
 |---|---|---|
-| `Product` | `id`, `name`, `description`, `rentalPrice`, `rentalDurationDays`, `imageUrl`, `createdAt` | Semua field detail nullable. `rentalPrice` dalam rupiah untuk satu periode sewa |
-| `Review` | `id`, `productId`, `fitFeedback`, `createdAt` | `fitFeedback` nullable. Index `Review_productId_idx` pada `productId` |
-| Enum `FitFeedback` | `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE` | — |
+| 1. Pastikan produk ada | Query database | `findProductById`: `product.findUnique` berdasarkan `id`; jika tidak ada, respons `404` |
+| 2. Hitung `reviewCount` | Query database | `countByProductId`: `review.count` untuk `productId`, termasuk `fitFeedback = null` |
+| 3. Ambil fit feedback | Query database | `findFitFeedbackByProductId`: `review.findMany` dengan `fitFeedback: { not: null }`, hanya kolom `fitFeedback` |
+| 4. Hitung `totalResponses`, count, persentase, dan `overallFit` | Perhitungan aplikasi | `calculateFitSummary` dan `allocatePercentages` di `src/reviews/fit-summary.ts` |
 
-Relasi: satu `Product` memiliki banyak `Review` melalui `Review.productId`.
+Langkah 1–3 ada di `src/reviews/reviews.repository.ts`. Database hanya menyimpan baris `Product` dan `Review`; semua nilai ringkasan dihitung ulang pada setiap request.
 
 ### Migrasi
 
-| Migrasi | Isi |
+Isi migrasi diperiksa di branch Backend `docs/add-backend-erd` (lihat [bagian 1](#1-basis-bukti)). Keberadaan file yang sama di `main` Backend: `NOT VERIFIED`.
+
+| Migrasi (`prisma/migrations/<nama>/migration.sql`) | Isi |
 |---|---|
 | `20261211094500_init_team1_review_summary` | Enum `FitFeedback`, tabel `Product` (hanya `id`), tabel `Review`, index, dan foreign key |
-| `20261211110000_secure_team1_tables` | Mengaktifkan Row Level Security tanpa policy dan mencabut akses role `anon` dan `authenticated` dari Supabase Data API. Data hanya disajikan oleh Backend |
+| `20261211110000_secure_team1_tables` | Row Level Security dan pencabutan akses Data API (lihat di atas) |
 | `20261211140000_add_product_details` | Menambahkan `name`, `description`, `rentalPrice`, `rentalDurationDays`, `imageUrl`, dan `createdAt` ke `Product` |
 
 Status migrasi pada database yang sebenarnya: `NOT VERIFIED`.
