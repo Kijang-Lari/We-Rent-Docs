@@ -1,6 +1,6 @@
 # WeRent — Dokumentasi Team 1
 
-Terakhir diperbarui: 15 Desember 2026
+Terakhir diperbarui: 18 Desember 2026
 
 Dokumentasi proyek **Team 1** untuk WeRent, platform penyewaan pakaian. Team 1 membangun dua fitur di Product Detail Page:
 
@@ -44,33 +44,49 @@ Rio dan Hennie mengoordinasikan dokumentasi. Kevin meninjau akurasi isi Backend,
 | [Deployment](docs/deployment.md) | Render, Vercel, dan checklist produksi |
 | [Submission](docs/submission.md) | Deliverable, kriteria penilaian, rencana task, demo |
 | [Panduan kontribusi](CONTRIBUTING.md) | Aturan menulis, kepemilikan dokumen, level bukti, dan label status |
+| [Pitch deck final](#presentasi) | Presentasi produk WeRent untuk demo akhir, beserta catatan pendampingnya |
 
 ## Status proyek
 
 Tabel ini adalah ringkasan status proyek. Catatan bukti yang rinci ada di [testing.md](docs/testing.md#4-bukti-yang-tercatat) (hasil tes) dan [deployment.md](docs/deployment.md#5-checklist-verifikasi-produksi) (checklist produksi).
 
-Level bukti: **E1** didokumentasikan, **E2** diperiksa di kode, **E3** diuji, **E4** terverifikasi di produksi. Penjelasan di [CONTRIBUTING.md](CONTRIBUTING.md#5-level-bukti). Commit acuan E2 ada di [architecture.md §1](docs/architecture.md#1-basis-bukti); bukti Backend masih dari branch `docs/add-backend-erd`, bukan `main`.
+Level bukti: **E1** didokumentasikan, **E2** diperiksa di kode, **E3** diuji, **E4** terverifikasi di produksi. Penjelasan di [CONTRIBUTING.md](CONTRIBUTING.md#5-level-bukti). Commit acuan E2 ada di [architecture.md §1](docs/architecture.md#1-basis-bukti). Hasil tes (E3) dicatat di [testing.md §4](docs/testing.md#4-bukti-yang-tercatat), hasil pemeriksaan produksi (E4) di [deployment.md §5](docs/deployment.md#5-checklist-verifikasi-produksi). Commit yang ter-deploy belum tercatat (P-03, P-07), jadi hasil E4 belum dapat dikaitkan ke commit tertentu.
 
 | Area | Requirement | Implementasi (E2) | Tes (E3) | Produksi (E4) |
 |---|---|---|---|---|
-| Review count di Backend | NR-01–06 | Ada | `NOT VERIFIED` | `NOT VERIFIED` |
-| Agregasi fitting di Backend | OF-01–08 | Ada; persentase dua desimal (deviasi D-V2) | `NOT VERIFIED` | `NOT VERIFIED` |
-| Tampilan count dan empty state | AC-FE-01–03, AC-FE-06–07 | Ada | `NOT VERIFIED` | `NOT VERIFIED` |
-| Tampilan fitting dan distribusi | AC-FE-10–12, AC-FE-15–17 | Ada | `NOT VERIFIED` | `NOT VERIFIED` |
-| Web mobile dan aksesibilitas | AC-FE-08, AC-FE-09, AC-FE-18 | Pendekatan mobile-first (E1, README Frontend; CSS belum diperiksa) | `NOT VERIFIED` (M-12, M-13) | `NOT VERIFIED` (P-08) |
-| CTA customer support | AC-FE-13–14 | Ada, formulir Formspree (deviasi D-V6) | `NOT VERIFIED`; penerimaan email `NOT VERIFIED` | `NOT VERIFIED` |
-| Pembaruan otomatis (polling 10 detik) | AC-FE-04–05, D-02 | Ada | `NOT VERIFIED` (KAN-19) | `NOT VERIFIED` |
-| SSE | Bukan bagian keputusan (D-02) | `NOT IMPLEMENTED` end-to-end; Backend tidak mengirim event (D-V3) | — | — |
-| Detail produk (pendukung) | US-01 | Ada | `NOT VERIFIED` | `NOT VERIFIED` |
+| Review count di Backend | NR-01–06 | Ada | E3 (unit test Backend) | E4 (P-02) |
+| Agregasi fitting di Backend | OF-01–08 | Ada; persentase dua desimal (deviasi D-V2) | E3 (unit test Backend) | E4 (P-02) |
+| Tampilan count dan empty state | AC-FE-01–03, AC-FE-06–07 | Ada | E3 (unit test Frontend) | Count: E4 (P-05). Empty state "Be the first to review": `NOT VERIFIED` (semua produk di produksi sudah punya review) |
+| Tampilan fitting dan distribusi | AC-FE-10–12, AC-FE-15–17 | Ada | E3 (unit test Frontend) | E4 (P-05, P-06) |
+| Web mobile dan aksesibilitas | AC-FE-08, AC-FE-09, AC-FE-18 | Pendekatan mobile-first (E1, README Frontend; CSS belum diperiksa) | `NOT VERIFIED` (M-12, M-13) | `NOT VERIFIED` (P-08; dilaporkan sudah dicek tim, E1) |
+| CTA customer support | AC-FE-13–14 | Ada, formulir Formspree (deviasi D-V6) | E3 (unit test Frontend); penerimaan email dilaporkan tim (E1) | `NOT VERIFIED` (per 18 Desember 2026 tidak ada produk tanpa data fitting) |
+| Pembaruan otomatis tanpa reload | AC-FE-04–05, D-02 | Ada: polling 10 detik dan SSE berjalan bersamaan (deviasi D-V3) | E3 (unit test Frontend) | E4 (P-06: produk `…004` 11 → 12 review tanpa reload) |
+| SSE | Bukan bagian keputusan D-02 (deviasi D-V3) | Ada: Backend mengirim event setelah review dibuat atau diubah; event memicu Frontend mengambil ulang review summary | E3 (unit test Backend dan Frontend) | E4 (P-09: request `events`, tipe `eventsource`, status 200) |
+| Detail produk (pendukung) | US-01 | Ada | E3 (unit test Frontend) | E4 (P-04) |
 | Daftar dan filter review | US-05, di luar scope Team 1 | Hanya demo mock | — | — |
-| Pembuatan review | Di luar scope Team 1 | `NOT IMPLEMENTED` | — | — |
-| Deployment Backend (Render) | Brief | Dilaporkan ter-deploy (E1) | — | `NOT VERIFIED` |
-| Deployment Frontend (Vercel) | Brief | Dilaporkan ter-deploy (E1); sumber data mock atau Backend `NOT VERIFIED` | — | `NOT VERIFIED` |
-| Integrasi produksi Frontend → Backend | Brief | — | — | `NOT VERIFIED` |
+| Pembuatan review | Di luar scope Team 1 | API tulis `POST`/`PATCH` ada di Backend, tanpa UI dan tanpa autentikasi (E2) | — | — |
+| Deployment Backend (Render) | Brief | Ter-deploy | — | E4 (P-01, P-02); commit ter-deploy `NOT VERIFIED` (P-03) |
+| Deployment Frontend (Vercel) | Brief | Ter-deploy, memakai data Backend | — | E4 (P-04); commit ter-deploy `NOT VERIFIED` (P-07) |
+| Integrasi produksi Frontend → Backend | Brief | Proxy `/api/backend` | — | E4 (P-04 sampai P-06, P-09) |
+
+Rencana optimasi berikutnya (belum diimplementasikan): SSE menjadi mekanisme pembaruan utama, polling hanya berjalan saat koneksi SSE terputus dan berhenti otomatis setelah SSE tersambung kembali, sehingga request API dan beban server berkurang. Lihat [architecture.md §6](docs/architecture.md#6-pembaruan-otomatis-polling-dan-sse).
 
 **Persetujuan SDC untuk technology stack:** APPROVED. Sumber: Konfirmasi Team 1, 15 Desember 2026, bahwa SDC menyetujui technology stack yang dipresentasikan dalam Team1-Project-Presentation.pdf. Tanggal itu adalah tanggal konfirmasi, bukan tanggal persetujuan SDC. Rincian di [decisions.md §2](docs/decisions.md#2-persetujuan-sdc-untuk-technology-stack).
 
 **Keputusan tertunda:** tidak ada.
+
+## Presentasi
+
+Pitch deck final Team 1 ada di folder [`presentations/`](presentations/).
+
+| File | Isi |
+|---|---|
+| [WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx](presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx) | **Pitch deck final (disetujui).** Product pitch WeRent dalam Bahasa Indonesia, 14 slide: masalah, solusi, demo produk, teknologi, progres, roadmap, tim, dan penutup. Status teknis per verifikasi produksi 18 Desember 2026 |
+| [WeRent-Product-Pitch-Deck-ID-Revisi-18Des-Notes.md](presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des-Notes.md) | Catatan pendamping: panduan per slide, penjelasan teknis, sumber, change log, temuan QA, dan keterbatasan |
+| [WeRent-Product-Pitch-Deck-ID.pptx](presentations/WeRent-Product-Pitch-Deck-ID.pptx) | Versi sebelumnya (17 Desember 2026), digantikan deck final. Status real-time di dalamnya sudah tidak berlaku |
+| [WeRent-BE-FE.pptx](presentations/WeRent-BE-FE.pptx) | Presentasi tim Frontend dan Backend (23 slide): scope, mode API dan demo, serta implementasi |
+
+Gunakan deck final untuk presentasi dan demo. Speaker notes di setiap slide memuat sumber dan batas klaim. Jika status proyek berubah, perbarui deck dan catatannya bersama tabel status di atas.
 
 ## Bahan referensi
 
@@ -91,6 +107,7 @@ Gambar ERD ada di [`docs/assets/`](docs/assets/). Dokumen kerja lama dan bahan a
 ```text
 README.md            Ringkasan, tim, navigasi, dan status proyek
 CONTRIBUTING.md      Aturan menulis dan merawat dokumentasi
+presentations/       Pitch deck final, catatan pendamping, dan deck sebelumnya
 docs/
 ├── requirements.md
 ├── decisions.md

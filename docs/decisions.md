@@ -1,6 +1,6 @@
 # Keputusan Team 1
 
-Terakhir diperbarui: 15 Desember 2026
+Terakhir diperbarui: 18 Desember 2026
 
 Dokumen ini memisahkan tiga hal yang mudah tercampur:
 
@@ -49,7 +49,7 @@ Log ini berasal dari [Merged Implementation Specification](archive/Team1-Merged-
 | No | Topik | Keputusan (asli) | Status asli | Keadaan sekarang |
 |---|---|---|---|---|
 | 1 | Struktur repository | Polyrepo (FE dan BE terpisah) | FINAL | Diterapkan; lihat D-01 |
-| 2 | Real-time | Polling; `refetchInterval` default 10 detik, bisa diatur lewat env | FINAL | Diterapkan; SSE juga dibangun sebagian (D-V3) |
+| 2 | Real-time | Polling; `refetchInterval` default 10 detik, bisa diatur lewat env | FINAL | Diterapkan; SSE juga aktif di produksi, berjalan bersamaan dengan polling (D-V3) |
 | 3 | Endpoint | `GET /products/:productId/review-summary` | FINAL | Diterapkan (E2) |
 | 4 | Nama field response | `reviewCount`, `fitSummary.totalResponses`, `fitSummary.distribution` | FINAL | Diterapkan; key di dalam `distribution` berbeda (D-V1) |
 | 5 | Tie | `overallFit: "MIXED"`, UI menampilkan "Mixed fit reviews". Tidak ada field `status`. | FINAL | Diterapkan (E2) |
@@ -79,8 +79,8 @@ Perbedaan berikut ada di kode tetapi tidak memiliki catatan persetujuan. Ditulis
 |---|---|---|---|
 | D-V1 | Key distribusi `runsSmall`, `trueToSize`, `runsLarge` (D-03) | Backend mengirim `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE`. Frontend mengubahnya ke camelCase melalui `normalizeReviewSummary` | Berfungsi melalui adapter Frontend; kontrak tertulis tidak sama dengan respons Backend |
 | D-V2 | Persentase bulat (log #8, OF-03, contoh D-03) | Dua desimal dengan metode *largest remainder*; total selalu tepat 100.00 jika ada respons | UI menampilkan nilai apa adanya, misalnya "16.67%" |
-| D-V3 | Polling; SSE tidak dipakai (D-02) | Polling aktif. Endpoint SSE Backend dan klien SSE Frontend juga ada, tetapi Backend tidak pernah mengirim event | SSE `NOT IMPLEMENTED` end-to-end; pembaruan hanya melalui polling |
-| D-V4 | Rancangan upgrade SSE di `GET /products/:productId/review-events` (Merged Spec §11.4) | Backend dan Frontend sama-sama memakai `GET /products/:productId/review-summary/events` | Hanya relevan jika SSE diaktifkan |
+| D-V3 | Polling; SSE tidak dipakai (D-02) | Polling dan SSE berjalan bersamaan. Backend mengirim event setelah review dibuat atau diubah (E2, Backend `main` `e496605`); event memicu Frontend mengambil ulang review summary. Produksi memakai `NEXT_PUBLIC_REALTIME_MODE=sse` (laporan tim, 18 Desember 2026) | Pembaruan tanpa reload terverifikasi di produksi saat kedua mekanisme aktif (P-06, P-09 di [deployment.md](deployment.md#5-checklist-verifikasi-produksi)). Belum ada catatan persetujuan untuk mengubah D-02. Rencana menjadikan SSE mekanisme utama dengan polling hanya saat SSE terputus belum diimplementasikan |
+| D-V4 | Rancangan upgrade SSE di `GET /products/:productId/review-events` (Merged Spec §11.4) | Backend dan Frontend sama-sama memakai `GET /products/:productId/review-summary/events` | Endpoint ini yang dipakai di produksi |
 | D-V5 | Jest + React Testing Library + Playwright (log #16) | Frontend memakai Vitest + Testing Library. Tidak ada Playwright atau tes E2E otomatis | Pengujian integrasi FE + BE hanya manual |
 | D-V6 | `NEXT_PUBLIC_CUSTOMER_SUPPORT_URL` berisi URL (log #18) | Formulir yang dikirim ke Formspree melalui `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | CTA berupa formulir, bukan tautan |
 

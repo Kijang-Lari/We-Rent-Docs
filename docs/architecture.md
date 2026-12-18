@@ -1,6 +1,6 @@
 # Arsitektur
 
-Terakhir diperbarui: 15 Desember 2026
+Terakhir diperbarui: 18 Desember 2026
 
 Dokumen ini menjelaskan bagaimana Frontend dan Backend Team 1 bekerja bersama. Detail implementasi tiap aplikasi ada di repository masing-masing (lihat [bagian 10](#10-dokumentasi-detail)).
 
@@ -14,6 +14,13 @@ Fakta dengan label **E2** di dokumen ini dibaca langsung dari kode pada commit b
 | We-Rent-Backend | `docs/add-backend-erd` | `67665e10f12875dbb5be3f63c738fddba1fb9c22` | **Bukan `main`.** Branch ini dibuat di atas `main` `8bc7ea83ce03610d6cf2554d11d5ad16ddb3dda8` dengan dua commit dokumentasi. Fakta kode Backend belum diverifikasi di `main` |
 
 Fakta Backend di bawah berlaku untuk branch tersebut sampai dicocokkan dengan `main` Backend terbaru.
+
+Pengecualian: fakta di [bagian 6](#6-pembaruan-otomatis-polling-dan-sse) (polling dan SSE) diperiksa ulang pada 18 Desember 2026 di commit berikut.
+
+| Repository | Branch | Commit | Catatan |
+|---|---|---|---|
+| We-Rent-Frontend | `main` | `5c4b7a51737741f2d8edbd479e2a356b0939453c` | Commit `main` berikutnya, `beb9ced`, hanya mengubah README |
+| We-Rent-Backend | `main` | `e49660577dd3345d7c73858d4418d56db3f65875` | — |
 
 ## 2. Technology stack
 
@@ -47,7 +54,7 @@ Backend juga mendukung pemanggilan langsung dari browser jika origin Frontend di
 
 ### Endpoint Backend
 
-Semua endpoint publik, hanya-baca, dan tanpa autentikasi (E2).
+Semua endpoint publik dan tanpa autentikasi (E2). Pada Backend `main` `e496605` ada dua endpoint tulis review; endpoint lain hanya-baca.
 
 | Endpoint | Fungsi | Error |
 |---|---|---|
@@ -56,6 +63,8 @@ Semua endpoint publik, hanya-baca, dan tanpa autentikasi (E2).
 | `GET /products/:id` | Detail produk | `400` jika `id` bukan UUID; `404` jika tidak ditemukan |
 | `GET /products/:productId/review-summary` | Jumlah review dan ringkasan fitting | `404` jika produk tidak ditemukan, termasuk ID yang bukan UUID |
 | `GET /products/:productId/review-summary/events` | Stream SSE | Lihat [bagian 6](#6-pembaruan-otomatis-polling-dan-sse) |
+| `POST /products/:productId/reviews` | Membuat review dengan `fitFeedback`, lalu mengirim event SSE (Backend `main` `e496605`) | `400` jika ID atau body tidak valid; `404` jika produk tidak ditemukan |
+| `PATCH /products/:productId/reviews/:reviewId` | Mengubah `fitFeedback` review; event SSE hanya dikirim jika nilainya berubah (Backend `main` `e496605`) | `400` jika ID atau body tidak valid; `404` jika review tidak ada pada produk tersebut |
 | `GET /docs`, `GET /docs-json` | Swagger UI dan spesifikasi OpenAPI | — |
 
 Sumber: `src/app.controller.ts`, `src/products/products.controller.ts`, `src/reviews/reviews.controller.ts`, `src/main.ts`.
@@ -207,28 +216,42 @@ Rencana awal memakai `Math.round(count / totalResponses * 100)` sehingga total b
 
 ## 6. Pembaruan otomatis: polling dan SSE
 
+Status produksi (18 Desember 2026): polling dan SSE berjalan **bersamaan**. Bukti produksi ada di [deployment.md §5](deployment.md#5-checklist-verifikasi-produksi) (P-06 dan P-09). Penggunaan SSE adalah deviasi dari keputusan D-02 yang hanya menyebut polling (D-V3).
+
 ### Polling (dipakai)
 
 `useReviewSummary` (E2: `src/features/reviews/hooks/use-review-summary.ts`) memakai TanStack Query dengan:
 
-- `refetchInterval` dari `NEXT_PUBLIC_POLLING_INTERVAL_MS` (default 10 000 ms; nilai tidak valid kembali ke 10 000).
+- `refetchInterval` dari `NEXT_PUBLIC_POLLING_INTERVAL_MS` (default 10 000 ms; nilai tidak valid kembali ke 10 000). Interval ini **selalu aktif**, juga saat SSE tersambung.
 - Refetch saat tab kembali fokus dan saat jaringan pulih.
 - Tanpa retry otomatis untuk request yang gagal.
 - Komponen dengan produk yang sama berbagi cache `['review-summary', productId]`. Data baru menggantikan data lama; count tidak pernah ditambah di sisi Frontend.
 
-### SSE (`NOT IMPLEMENTED` end-to-end)
+### SSE (dipakai bersama polling)
 
-- Backend menyediakan `GET /products/:productId/review-summary/events`. `ReviewEventsService.publish()` dapat mengirim event `review-summary.updated`, tetapi **tidak dipanggil oleh kode aplikasi mana pun**. Hanya tes yang memanggilnya (E2).
-- Frontend memiliki klien SSE (`review-summary.events.ts`) yang hanya aktif jika mode mock mati, `NEXT_PUBLIC_REALTIME_MODE` bukan `polling`, dan browser mendukung `EventSource`. `.env.example` memakai `polling` (E2).
-- Jadi pembaruan saat ini hanya melalui polling, sesuai keputusan D-02. Status kode SSE: deviasi D-V3.
-- Dalam mode SSE, Frontend memakai satu stream per produk yang dibagi antarkomponen. Event `review-summary.updated` atau `message` dengan `productId` yang sesuai memicu pengambilan ulang review summary lewat REST, bukan mengganti data langsung. Stream ditutup setelah komponen terakhir dilepas, dan polling tetap berjalan sebagai cadangan.
+- Backend menyediakan `GET /products/:productId/review-summary/events`. `ReviewsService` memanggil `ReviewEventsService.publish()` setelah review berhasil dibuat (`POST /products/:productId/reviews`) atau diubah (`PATCH /products/:productId/reviews/:reviewId`). `PATCH` yang tidak mengubah `fitFeedback` tidak mengirim event (E2, Backend `main` `e496605`: `src/reviews/reviews.service.ts`, `reviews.controller.ts`).
+- Frontend membuka koneksi SSE (`review-summary.events.ts`) kecuali mode mock aktif, `NEXT_PUBLIC_REALTIME_MODE` bernilai `polling`, atau browser tidak mendukung `EventSource`. `.env.example` memakai `polling`; produksi memakai `sse` (laporan tim, 18 Desember 2026).
+- Event SSE hanya sinyal. Event `review-summary.updated` atau `message` dengan `productId` yang sesuai membuat Frontend meng-invalidate query TanStack dan mengambil ulang `GET /products/:productId/review-summary`. Angka tetap berasal dari endpoint REST yang sama. Frontend juga mengambil ulang summary setiap kali koneksi SSE terbuka.
+- Satu stream per produk dibagi antarkomponen dan ditutup setelah komponen terakhir dilepas.
+- Reconnect memakai mekanisme bawaan `EventSource` di browser; tidak ada logika backoff khusus di kode `main`.
 
-Jika SSE kelak diaktifkan, hal berikut perlu dipenuhi dan diuji. Daftar ini berasal dari panduan Frontend; belum ada yang terverifikasi:
+Karena polling tetap berjalan, pembaruan produksi pada 18 Desember 2026 (produk `…004`, 11 → 12 review) terjadi saat kedua mekanisme aktif. Pembaruan itu tidak dapat dikaitkan ke SSE saja.
 
-- Backend mengirim event setelah perubahan data tersimpan (commit database).
-- Respons memakai `Content-Type: text/event-stream` dan heartbeat berkala agar koneksi tidak ditutup.
-- Proxy atau hosting tidak melakukan buffering, agar event segera sampai ke browser.
+Hal berikut belum diverifikasi:
+
+- Respons SSE memakai heartbeat berkala agar koneksi tidak ditutup hosting saat idle.
+- Proxy atau hosting tidak melakukan buffering yang menunda event.
+- Skenario event duplikat, event untuk produk lain, dan putus-sambung koneksi di produksi (M-07 di [testing.md](testing.md#5-pengujian-manual)).
 - `EventSource` bawaan browser tidak dapat mengirim header `Authorization`. Jika endpoint kelak memerlukan autentikasi, cara lain harus disepakati.
+
+### Rencana optimasi (belum diimplementasikan)
+
+- SSE menjadi mekanisme pembaruan utama.
+- Polling hanya berjalan saat koneksi SSE terputus.
+- Polling berhenti otomatis setelah SSE tersambung kembali.
+- Tujuannya mengurangi request API yang tidak perlu dan beban server.
+
+Rencana ini belum ada di kode `main` dan belum diputuskan secara formal.
 
 ## 7. Database Team 1
 
@@ -358,7 +381,7 @@ Hanya nama variabel. Nilai diambil dari `.env.example` di setiap repository.
 | Frontend | `API_BASE_URL` | Tujuan proxy di sisi server. Default `http://localhost:3002` |
 | Frontend | `NEXT_PUBLIC_API_BASE_URL` | Prefix request browser, `/api/backend` |
 | Frontend | `NEXT_PUBLIC_USE_MOCK_API` | `false` persis untuk memakai Backend |
-| Frontend | `NEXT_PUBLIC_REALTIME_MODE` | `polling` mematikan SSE |
+| Frontend | `NEXT_PUBLIC_REALTIME_MODE` | `polling` mematikan SSE. Produksi: `sse` (laporan tim, 18 Desember 2026) |
 | Frontend | `NEXT_PUBLIC_POLLING_INTERVAL_MS` | Interval polling, default `10000` |
 | Frontend | `NEXT_PUBLIC_API_WITH_CREDENTIALS` | `true` mengirim cookie lintas origin |
 | Frontend | `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | Tujuan formulir support |
