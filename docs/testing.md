@@ -1,6 +1,6 @@
 # Pengujian
 
-Terakhir diperbarui: 15 Desember 2026
+Terakhir diperbarui: 18 Desember 2026
 
 Dokumen ini menjelaskan cara menguji Frontend dan Backend, skenario manual yang harus dijalankan, dan bukti yang sudah tercatat. Ringkasan status ada di tabel status [README](../README.md).
 
@@ -36,7 +36,7 @@ File tes di `src/features/reviews/` (E2: Frontend `main` `843b0e2`):
 | `services/fit-summary.test.ts` | Kategori dominan, seri, pembulatan, dan validasi |
 | `services/review-summary.service.test.ts` | Mode mock dan API, request, count nol, payload tidak valid |
 
-Tes polling khusus `hooks/use-review-summary.polling.test.tsx` yang dirujuk prosedur KAN-19 **tidak ada** di `main` Frontend pada commit di atas.
+Tes polling khusus `hooks/use-review-summary.polling.test.tsx` yang dirujuk prosedur KAN-19 **tidak ada** di `main` Frontend pada commit di atas. File itu ada di `main` Frontend `5c4b7a5` dan seterusnya (E2, 18 Desember 2026), sehingga ada tujuh file tes.
 
 ## 2. Tes otomatis Backend
 
@@ -62,7 +62,7 @@ File tes (E2: Backend branch `docs/add-backend-erd` `67665e1`, bukan `main`):
 | `src/reviews/reviews.sse.spec.ts` | Event terkirim melalui HTTP SSE saat `publish()` dipanggil dari tes |
 | `test/app.e2e-spec.ts` | `GET /` (bawaan template) |
 
-Tes SSE memanggil `publish()` langsung. Kode aplikasi tidak memanggilnya, jadi lulusnya tes ini tidak membuktikan event terkirim (deviasi D-V3).
+Tes SSE memanggil `publish()` langsung. Pada branch di atas, kode aplikasi tidak memanggilnya. Pada Backend `main` `e496605`, `ReviewsService` memanggil `publish()` setelah review dibuat atau diubah, dan `src/reviews/reviews.write.spec.ts` menguji endpoint tulis tersebut (E2, 18 Desember 2026). Unit test tetap tidak membuktikan event sampai ke browser; bukti produksinya P-09 di [deployment.md](deployment.md#5-checklist-verifikasi-produksi).
 
 ## 3. Rencana dan kenyataan pengujian
 
@@ -79,12 +79,15 @@ Rencana awal (dokumen kerja Frontend dan Merged Specification §13) mencakup com
 
 | Pemeriksaan | Status | Keterangan |
 |---|---|---|
-| `npm test` Frontend | `NOT VERIFIED` | Dokumentasi sebelumnya mencatat 61 tes lulus pada 14 Desember 2026, tetapi dari working tree lokal yang memuat file tes polling yang tidak ada di `main`. Angka yang sama ada di slide 10 [presentasi Frontend](reference/WeRent-Frontend-Fitur-dan-Demo.pptx). Belum ada run pada commit `main` |
+| `npm test` Frontend | E3 | 18 Desember 2026, Claude (asisten AI, atas permintaan tim), clone baru `main` `beb9ced` (kode aplikasi sama dengan `5c4b7a5`), `npm ci` lalu `npm test`: 7 file, 61 tes lulus. Run yang sama pada `5c4b7a5` tanggal 17 Desember 2026 juga 61/61. Angka 61 di slide 10 [presentasi Frontend](reference/WeRent-Frontend-Fitur-dan-Demo.pptx) berasal dari working tree lokal 14 Desember 2026 dan tidak diverifikasi terpisah |
 | Lint, typecheck, build Frontend | `NOT VERIFIED` | Belum ada run tercatat |
-| `npm test` dan `npm run test:e2e` Backend | `NOT VERIFIED` | Belum ada run tercatat |
-| Skenario manual M-01 sampai M-14 | `NOT VERIFIED` | Belum ada hasil tercatat |
-| Verifikasi polling KAN-19 | `NOT VERIFIED` | Prosedur tersedia di [bagian 6](#6-verifikasi-polling-kan-19); hasil belum tercatat |
-| Penerimaan email Formspree | `NOT VERIFIED` | Dilaporkan sudah dikonfirmasi pengguna (Panduan SSE, 13 Desember 2026); bukti tidak terlampir |
+| `npm test` Backend | E3 | 18 Desember 2026, Claude, clone baru `main` `e496605`, `npm ci --ignore-scripts` lalu `npm test`: 9 suite, 54 tes lulus. Prisma client memakai folder `generated/` dari working copy lokal tim, karena engine Prisma tidak dapat diunduh di lingkungan uji. Run pada 17 Desember 2026 juga 54/54 |
+| `npm run test:e2e` Backend | `NOT VERIFIED` | Belum ada run tercatat |
+| Skenario manual M-01 sampai M-14 | `NOT VERIFIED` | Belum ada hasil tercatat per skenario. Pemeriksaan produksi terkait M-06, M-07, dan M-14 dicatat di [deployment.md §5](deployment.md#5-checklist-verifikasi-produksi) (P-04 sampai P-06, P-09) |
+| Verifikasi polling KAN-19 | `NOT VERIFIED` | Prosedur di [bagian 6](#6-verifikasi-polling-kan-19) belum dijalankan di lingkungan testing. Pembaruan tanpa reload di produksi sudah terverifikasi (P-06), tetapi saat itu SSE juga aktif, sedangkan KAN-19 menguji polling saja |
+| Penerimaan email Formspree | `NOT VERIFIED` | Dilaporkan sudah dikonfirmasi pengguna (Panduan SSE, 13 Desember 2026) dan tim (17 Desember 2026); bukti tidak terlampir |
+
+Unit test memakai mock dan tidak membuktikan integrasi Frontend dan Backend.
 
 Saat menambahkan hasil, pakai [template bukti](#7-template-bukti) dan ubah label menjadi `E3` dengan commit, tanggal, dan penguji.
 
@@ -113,7 +116,7 @@ Skenario yang menyebut data atau lingkungan testing memerlukan persiapan lebih d
 
 Catatan:
 
-- M-07 belum dapat dijalankan end-to-end karena Backend tidak mengirim event SSE. Panduan skenario SSE ada di [Panduan Pengujian SSE](archive/WeRent-Panduan-Pengujian-SSE-Team-1.pdf) (dokumen historis).
+- M-07 kini dapat dijalankan: Backend `main` `e496605` mengirim event SSE setelah review dibuat atau diubah. Di produksi, koneksi SSE dan pembaruan tanpa reload sudah terverifikasi (P-06, P-09), tetapi skenario event duplikat, event produk lain, dan putus-sambung belum diuji. Panduan skenario SSE ada di [Panduan Pengujian SSE](archive/WeRent-Panduan-Pengujian-SSE-Team-1.pdf) (dokumen historis).
 - M-06 dan KAN-19 memerlukan penulisan review pengujian ke database. Lihat catatan database di [bagian 6](#6-verifikasi-polling-kan-19) sebelum menjalankannya.
 - Kontrak dan prosedur FE + BE versi Frontend: [`docs/review-count-backend-contract.md`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/review-count-backend-contract.md).
 

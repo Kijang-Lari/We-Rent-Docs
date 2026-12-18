@@ -1,6 +1,6 @@
 # Submission
 
-Terakhir diperbarui: 15 Desember 2026
+Terakhir diperbarui: 18 Desember 2026
 
 Dokumen ini memetakan ketentuan implementation brief ke bukti yang dimiliki Team 1, lalu merangkum rencana kerja, bahan demo, dan checklist pengumpulan. Sumber ketentuan: [PRD-Implementation.docx](reference/PRD-Implementation.docx).
 
@@ -27,7 +27,7 @@ Daftar kriteria dari brief, dengan bukti Team 1. Status ringkas proyek ada di [R
 | Komponen | Kriteria | Bukti Team 1 |
 |---|---|---|
 | Functional User Story Realization | Fitur sesuai requirement dan acceptance criteria user story yang dipilih | [requirements.md](requirements.md), [architecture.md](architecture.md); deviasi di [decisions.md §4](decisions.md#4-deviasi-implementasi) |
-| | Frontend dan Backend ter-deploy dan dapat diakses melalui link valid | Dilaporkan ter-deploy (E1); verifikasi produksi `NOT VERIFIED` ([deployment.md](deployment.md)) |
+| | Frontend dan Backend ter-deploy dan dapat diakses melalui link valid | E4: kedua URL merespons dan Frontend memakai data Backend (P-01, P-02, P-04 di [deployment.md](deployment.md#5-checklist-verifikasi-produksi)); commit ter-deploy `NOT VERIFIED` |
 | | Fungsi yang ter-deploy berjalan tanpa bug kritis | `NOT VERIFIED` |
 | Comprehensive Documentation | Repository memiliki README.md yang informatif | README repository ini dan README tiap aplikasi |
 | | Commit message mengikuti Conventional Commits | `NOT VERIFIED` (riwayat belum diaudit) |
@@ -37,7 +37,7 @@ Daftar kriteria dari brief, dengan bukti Team 1. Status ringkas proyek ada di [R
 | | Story point menunjukkan pembagian beban kerja yang seimbang | [Rekap beban kerja](#rekap-beban-kerja-team-1) (belum diisi), board Jira Team 1, dan [Gantt](reference/Team1-Gantt-Schedule.xlsx) (rencana) |
 | Solution Engineering | **Framework dan teknologi yang dipilih disetujui SDC** | **APPROVED.** Sumber: Konfirmasi Team 1, 15 Desember 2026, bahwa SDC menyetujui technology stack yang dipresentasikan dalam [Team1-Project-Presentation.pdf](reference/Team1-Project-Presentation.pdf). Tanggal itu adalah tanggal konfirmasi, bukan tanggal persetujuan SDC; tanggal persetujuan dan nama approver tidak terdokumentasi. Rincian di [decisions.md §2](decisions.md#2-persetujuan-sdc-untuk-technology-stack) |
 | | Implementasi kode mengikuti best practice | Repository aplikasi; struktur dijelaskan di [architecture.md](architecture.md) |
-| Analytical Acumen | Presentasi demo menonjolkan fitur dan user story utama | [Bagian 6](#6-presentasi-dan-demo) |
+| Analytical Acumen | Presentasi demo menonjolkan fitur dan user story utama | [Pitch deck final](../presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx) dan [bagian 6](#6-presentasi-dan-demo) |
 | | Task card memecah user story menjadi tugas teknis yang dapat dikerjakan | Board Jira Team 1; rencana di [bagian 4](#4-rencana-task-gantt) |
 
 ## 3. Persyaratan task card
@@ -126,8 +126,9 @@ Bahan presentasi:
 
 | Bahan | Keterangan |
 |---|---|
+| [WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx](../presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx) | **Pitch deck final** (14 slide, Bahasa Indonesia), dengan status teknis per 18 Desember 2026. Panduan per slide dan sumber ada di [catatan pendamping](../presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des-Notes.md) |
 | [Team1-Project-Presentation.pdf](reference/Team1-Project-Presentation.pdf) | Presentasi rencana implementasi Team 1 (9 halaman): fitur, pembagian tugas, alur data, kontrak API, aturan perhitungan, polling, tampilan tiap kondisi, dan keputusan |
-| [WeRent-Frontend-Fitur-dan-Demo.pptx](reference/WeRent-Frontend-Fitur-dan-Demo.pptx) | Presentasi fitur dan demo Frontend (12 slide). Slide 10 menyebut 61 tes Frontend lulus; angka ini `NOT VERIFIED` (lihat [testing.md §4](testing.md#4-bukti-yang-tercatat)) |
+| [WeRent-Frontend-Fitur-dan-Demo.pptx](reference/WeRent-Frontend-Fitur-dan-Demo.pptx) | Presentasi fitur dan demo Frontend (12 slide). Slide 10 menyebut 61 tes Frontend lulus; angka itu berasal dari working tree lokal, sedangkan run pada `main` tercatat di [testing.md §4](testing.md#4-bukti-yang-tercatat) |
 | [`docs/presentations/WeRent-Frontend-Anton.pptx`](https://github.com/Kijang-Lari/We-Rent-Frontend/blob/main/docs/presentations/WeRent-Frontend-Anton.pptx) | Presentasi lain di repository Frontend |
 
 Usulan alur demo (7–10 menit):
@@ -135,15 +136,15 @@ Usulan alur demo (7–10 menit):
 | Bagian | Isi | Yang ditampilkan |
 |---|---|---|
 | Konteks (1 menit) | Masalah pengguna, scope web mobile, dan user story | Ringkasan scope dari [requirements.md](requirements.md) |
-| Arsitektur (1 menit) | Frontend → proxy → Backend; polling | Diagram di [architecture.md](architecture.md#3-gambaran-umum) |
+| Arsitektur (1 menit) | Frontend → proxy → Backend; polling dan SSE berjalan bersamaan | Diagram di [architecture.md](architecture.md#3-gambaran-umum) |
 | Demo API (3 menit) | Detail produk, count, fitting; tambahkan data uji di lingkungan yang sudah dikonfirmasi dan tunggu pembaruan | UI dan tab Network, tanpa reload |
-| Kondisi khusus (1 menit) | Tanpa fit feedback (`…006`), seri (`…005`), error dan retry. Kondisi nol review memerlukan produk tanpa review; seed tidak menyediakannya | Respons testing yang disiapkan |
+| Kondisi khusus (1 menit) | Tanpa fit feedback (`…006` pada data seed), seri (`…005`), error dan retry. Kondisi nol review memerlukan produk tanpa review; seed tidak menyediakannya. Per 18 Desember 2026, `…006` di produksi sudah punya data fitting (Mixed fit), jadi kondisi tanpa fit feedback hanya dapat ditunjukkan di lingkungan testing atau lewat screenshot | Respons testing yang disiapkan |
 | Demo mock dan support (1–2 menit) | Sebutkan bahwa mode mock sedang dipakai saat menampilkan daftar review; tunjukkan formulir support | Jelaskan batasan daftar mock dan status pengiriman email |
 | Penutup (1–2 menit) | Hasil tes, keterbatasan, pembagian kerja, URL FE dan BE | Bukti tes dan checklist di bawah |
 
 Sebelum demo: konfirmasi lingkungan yang akan dipakai untuk data uji, karena lingkungan testing terpisah belum didokumentasikan atau dikonfirmasi. Setiap penulisan ke database memerlukan persetujuan eksplisit dari Backend Lead, dan data uji dihapus setelah demo. Pastikan Frontend dan Backend aktif, dan tentukan mode yang dipakai. Jangan berpindah dari mode API ke mock diam-diam jika integrasi gagal. Siapkan rekaman cadangan yang diberi label lingkungan dan tanggal.
 
-Jangan menampilkan fungsi berikut sebagai fitur selesai: checkout, autentikasi pengguna, pembuatan review, penyimpanan "suka", daftar review dari Backend, dan SSE.
+Jangan menampilkan fungsi berikut sebagai fitur selesai: checkout, autentikasi pengguna, UI pembuatan review, penyimpanan "suka", dan daftar review dari Backend. SSE aktif di produksi bersama polling; jangan menyebut SSE sebagai satu-satunya penyebab pembaruan, dan jangan menyebut optimasi "polling hanya saat SSE terputus" sudah diimplementasikan.
 
 ## 7. Template notulen
 
@@ -166,20 +167,20 @@ Salinan asal PRD tersedia di [Google Drive](https://drive.google.com/open?id=1eT
 | Repository Frontend | https://github.com/Kijang-Lari/We-Rent-Frontend | Akses reviewer perlu dicek |
 | Repository Backend | https://github.com/Kijang-Lari/We-Rent-Backend | Akses reviewer perlu dicek |
 | Repository dokumentasi | https://github.com/Kijang-Lari/We-Rent-Docs | Akses reviewer perlu dicek |
-| Deployment Frontend | https://we-rent-frontend-pi.vercel.app | Dilaporkan ter-deploy (E1). Sumber data (mock atau Backend) `NOT VERIFIED` |
-| Deployment Backend | https://we-rent-backend.onrender.com | Dilaporkan ter-deploy (E1). Pemeriksaan P-01 sampai P-03 `NOT VERIFIED` |
+| Deployment Frontend | https://we-rent-frontend-pi.vercel.app | E4: memakai data Backend (P-04). Commit ter-deploy `NOT VERIFIED` (P-07) |
+| Deployment Backend | https://we-rent-backend.onrender.com | E4: P-01 dan P-02. Commit ter-deploy `NOT VERIFIED` (P-03) |
 | Commit atau tag FE dan BE yang dikumpulkan | Belum ditentukan | Diperlukan untuk reproduksi |
 | Board Jira Team 1 | [Backlog KAN](https://setiawanhennie.atlassian.net/jira/software/projects/KAN/boards/2/backlog) | Kartu harus memuat enam kriteria wajib |
 | Notulen dan pembagian tugas | Belum terlampir | Gunakan template di bagian 7 |
 | Rekap beban kerja per anggota | [Bagian 3](#rekap-beban-kerja-team-1) | Belum diisi |
 | Persetujuan SDC untuk technology stack | [decisions.md §2](decisions.md#2-persetujuan-sdc-untuk-technology-stack) | **APPROVED** |
 | Pemetaan requirement PRD | [requirements.md](requirements.md) | Tersedia |
-| Hasil tes Frontend dan Backend | [testing.md §4](testing.md#4-bukti-yang-tercatat) | `NOT VERIFIED` |
+| Hasil tes Frontend dan Backend | [testing.md §4](testing.md#4-bukti-yang-tercatat) | Unit test E3 (Frontend 61/61, Backend 54/54). Lint, typecheck, build, dan `test:e2e` `NOT VERIFIED` |
 | Uji FE + BE dan viewport mobile | [testing.md §5](testing.md#5-pengujian-manual) | `NOT VERIFIED` |
 | Verifikasi polling KAN-19 | [testing.md §6](testing.md#6-verifikasi-polling-kan-19) | `NOT VERIFIED` |
-| Verifikasi produksi | [deployment.md §5](deployment.md#5-checklist-verifikasi-produksi) | `NOT VERIFIED` |
+| Verifikasi produksi | [deployment.md §5](deployment.md#5-checklist-verifikasi-produksi) | E4: P-01, P-02, P-04, P-05, P-06, P-09. `NOT VERIFIED`: P-03, P-07, P-08 |
 | Data model Backend (ERD) | [architecture.md §7](architecture.md#7-database-team-1) | Tersedia; status migrasi produksi `NOT VERIFIED` |
-| Deck final dan rekaman demo | [Bagian 6](#6-presentasi-dan-demo) | Pastikan sesuai aplikasi yang dikumpulkan |
+| Deck final dan rekaman demo | [Pitch deck final](../presentations/WeRent-Product-Pitch-Deck-ID-Revisi-18Des.pptx); [bagian 6](#6-presentasi-dan-demo) | Deck tersedia. Rekaman demo belum terlampir |
 | Commit final dokumentasi | Belum ditentukan | Isi setelah PR dokumentasi di-merge |
 
 Dokumentasi dikumpulkan sebagai Markdown di repository ini. Jika reviewer meminta satu dokumen, ekspor ke PDF setelah informasi penting dilengkapi, dan pastikan tautan tetap dapat diklik.
